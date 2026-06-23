@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders – Vendor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dash-body">
+<div id="sidebar-placeholder"></div>
+<div class="dash-main">
+  <div id="topbar-placeholder"></div>
+  <div class="dash-content">
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card primary"><div class="stat-icon"><i class="bi bi-bag"></i></div><div class="stat-value">1,247</div><div class="stat-label">Total Orders</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card warning"><div class="stat-icon"><i class="bi bi-clock"></i></div><div class="stat-value">28</div><div class="stat-label">Pending</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card accent"><div class="stat-icon"><i class="bi bi-truck"></i></div><div class="stat-value">54</div><div class="stat-label">Shipped</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card cta"><div class="stat-icon"><i class="bi bi-x-circle"></i></div><div class="stat-value">12</div><div class="stat-label">Cancelled</div></div></div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="d-flex align-items-center gap-2 flex-wrap mb-4">
+      <div class="input-icon-wrap" style="min-width:220px"><i class="bi bi-search input-icon"></i><input class="form-control-ss" type="text" placeholder="Search orders..."></div>
+      <input class="form-control-ss" type="date" style="width:auto">
+      <input class="form-control-ss" type="date" style="width:auto">
+      <select class="form-control-ss" style="width:auto" onchange="filterStatus(this.value)">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="processing">Processing</option>
+        <option value="shipped">Shipped</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <button class="btn-outline-ss" onclick="exportOrders()"><i class="bi bi-download"></i> Export</button>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="chart-card">
+      <div class="table-responsive">
+        <table class="ss-table">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Product(s)</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="ordersTableBody">
+            ${[
+              {id:'48291',cust:'Rahim Uddin',phone:'+880 1712-345678',products:'Sony WH-1000XM5 × 1',amount:'৳8,999',date:'Jun 20',status:'pending',sc:'status-pending'},
+              {id:'47832',cust:'Tasfia Rahman',phone:'+880 1834-521963',products:'Samsung Galaxy A55 × 1',amount:'৳34,999',date:'Jun 19',status:'processing',sc:'status-processing'},
+              {id:'46710',cust:'Karim Ahmed',phone:'+880 1612-874512',products:'HP Pavilion 15 × 1',amount:'৳62,999',date:'Jun 18',status:'shipped',sc:'status-shipped'},
+              {id:'45904',cust:'Sadia Islam',phone:'+880 1923-741285',products:'Apple Watch S9 × 1',amount:'৳42,000',date:'Jun 16',status:'delivered',sc:'status-delivered'},
+              {id:'44781',cust:'Nadia Hossain',phone:'+880 1745-632198',products:'Canon M50 × 1',amount:'৳74,999',date:'Jun 14',status:'delivered',sc:'status-delivered'},
+              {id:'43521',cust:'Arif Rahman',phone:'+880 1856-210547',products:'POCO X5 Pro × 2',amount:'৳57,998',date:'Jun 12',status:'delivered',sc:'status-delivered'},
+              {id:'42109',cust:'Ritu Begum',phone:'+880 1934-521063',products:'Sony WH-1000XM5 × 1',amount:'৳8,999',date:'Jun 10',status:'cancelled',sc:'status-cancelled'},
+              {id:'41837',cust:'Fahim Hasan',phone:'+880 1712-985423',products:'Smart TV 55" × 1',amount:'৳54,999',date:'Jun 8',status:'delivered',sc:'status-delivered'},
+            ].map(o=>`
+            <tr data-status="${o.status}">
+              <td style="font-weight:700;color:var(--primary)">#SS-${o.id}</td>
+              <td>
+                <div style="font-size:.85rem;font-weight:600">${o.cust}</div>
+                <div style="font-size:.72rem;color:var(--text-muted)">${o.phone}</div>
+              </td>
+              <td style="font-size:.83rem;max-width:180px">${o.products}</td>
+              <td style="font-weight:700">${o.amount}</td>
+              <td style="font-size:.83rem;color:var(--text-muted)">${o.date}</td>
+              <td><span class="status-badge ${o.sc}">${o.status}</span></td>
+              <td>
+                <div class="d-flex gap-1 align-items-center">
+                  <select class="form-control-ss" style="font-size:.75rem;padding:4px 8px;width:auto" onchange="updateOrderStatus('${o.id}',this.value)">
+                    <option ${o.status==='pending'?'selected':''}>pending</option>
+                    <option ${o.status==='processing'?'selected':''}>processing</option>
+                    <option ${o.status==='shipped'?'selected':''}>shipped</option>
+                    <option ${o.status==='delivered'?'selected':''}>delivered</option>
+                    <option ${o.status==='cancelled'?'selected':''}>cancelled</option>
+                  </select>
+                  <button class="nav-icon-btn" style="width:30px;height:30px;font-size:.8rem" onclick="viewOrder('${o.id}')" title="View Details"><i class="bi bi-eye"></i></button>
+                </div>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3 pt-3" style="border-top:1px solid var(--border-light)">
+        <span style="font-size:.82rem;color:var(--text-muted)">Showing 1–8 of 1,247 orders</span>
+        <div class="pagination-ss">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <span style="padding:0 8px;color:var(--text-muted)">...</span>
+          <button class="page-btn">156</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sidebar-placeholder').outerHTML=buildSidebar('vendor');
+  document.getElementById('topbar-placeholder').outerHTML=buildDashTopbar('All Orders','Orders / Manage Orders');
+  highlightNav();
+});
+function filterStatus(v){document.querySelectorAll('#ordersTableBody tr').forEach(r=>{r.style.display=(!v||r.dataset.status===v)?'':'none';});}
+function updateOrderStatus(id,status){showToast('Order #SS-'+id+' status updated to: '+status,'success');}
+function viewOrder(id){showToast('Opening order #SS-'+id+' details...','primary');}
+function exportOrders(){showToast('Exporting orders to CSV...','primary');}
+</script>
+</body>
+</html>

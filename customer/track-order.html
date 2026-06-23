@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order – Nitto Ponno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .tracking-bar{height:6px;background:var(--border-light);border-radius:99px;overflow:hidden;margin:24px 0}
+    .tracking-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+    .tracking-steps{display:flex;justify-content:space-between;position:relative}
+    .tracking-step-item{flex:1;text-align:center;position:relative}
+    .tracking-step-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 10px;border:3px solid var(--border);background:var(--bg-secondary);transition:all .4s;position:relative;z-index:1}
+    .tracking-step-item.completed .tracking-step-icon{background:var(--success);border-color:var(--success);color:#fff}
+    .tracking-step-item.active .tracking-step-icon{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 0 0 6px var(--primary-alpha);animation:pulse 2s infinite}
+    .tracking-step-label{font-size:.78rem;font-weight:700;color:var(--text-muted)}
+    .tracking-step-item.completed .tracking-step-label,.tracking-step-item.active .tracking-step-label{color:var(--text)}
+    .tracking-step-time{font-size:.7rem;color:var(--text-muted);margin-top:2px}
+    .event-item{display:flex;gap:14px;margin-bottom:0}
+    .event-line{display:flex;flex-direction:column;align-items:center;gap:0}
+    .event-dot{width:12px;height:12px;border-radius:50%;background:var(--primary);flex-shrink:0;margin-top:4px}
+    .event-dot.done{background:var(--success)}
+    .event-connector{flex:1;width:2px;background:var(--border-light);min-height:30px}
+    .courier-card{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius-lg);padding:20px;color:#fff}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 6px var(--primary-alpha)}50%{box-shadow:0 0 0 12px transparent}}
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<main class="container py-4">
+  <div class="breadcrumb-ss"><a href="../index.html">Home</a><span class="breadcrumb-sep">/</span><a href="./orders.html">My Orders</a><span class="breadcrumb-sep">/</span><span>Track Order</span></div>
+
+  <!-- Search Form -->
+  <div class="ss-card p-4 mb-4">
+    <h5 style="font-weight:800;margin-bottom:16px"><i class="bi bi-search me-2" style="color:var(--primary)"></i>Track Your Order</h5>
+    <div class="d-flex gap-3 flex-wrap">
+      <div class="input-icon-wrap flex-grow-1" style="max-width:400px"><i class="bi bi-bag-check input-icon"></i><input class="form-control-ss" type="text" placeholder="Enter order number (e.g. SS-2026-48291)" id="trackInput" value="SS-2026-48291"></div>
+      <button class="btn-primary-ss" onclick="showToast('Order found! Showing tracking info below.','success')"><i class="bi bi-search"></i> Track</button>
+    </div>
+  </div>
+
+  <!-- Tracking Result -->
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <!-- Status Header -->
+      <div class="ss-card p-4 mb-4">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+          <div>
+            <div style="font-size:.78rem;color:var(--text-muted)">Order #SS-2026-48291</div>
+            <h4 style="font-weight:800;margin:4px 0">Package is on the way! 🚚</h4>
+            <div style="font-size:.85rem;color:var(--text-muted)">Estimated delivery: <strong style="color:var(--success)">June 23–25, 2026</strong></div>
+          </div>
+          <span class="status-badge status-shipped" style="font-size:.85rem;padding:8px 18px">Shipped</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="tracking-bar"><div class="tracking-bar-fill" id="trackBar" style="width:0%"></div></div>
+
+        <!-- Steps -->
+        <div class="tracking-steps">
+          <div class="tracking-step-item completed">
+            <div class="tracking-step-icon"><i class="bi bi-check-lg"></i></div>
+            <div class="tracking-step-label">Order Placed</div>
+            <div class="tracking-step-time">June 20, 10:43 PM</div>
+          </div>
+          <div class="tracking-step-item completed">
+            <div class="tracking-step-icon"><i class="bi bi-gear-fill"></i></div>
+            <div class="tracking-step-label">Processing</div>
+            <div class="tracking-step-time">June 21, 9:00 AM</div>
+          </div>
+          <div class="tracking-step-item active">
+            <div class="tracking-step-icon"><i class="bi bi-truck"></i></div>
+            <div class="tracking-step-label">Shipped</div>
+            <div class="tracking-step-time">June 21, 3:45 PM</div>
+          </div>
+          <div class="tracking-step-item">
+            <div class="tracking-step-icon"><i class="bi bi-house-check"></i></div>
+            <div class="tracking-step-label">Delivered</div>
+            <div class="tracking-step-time">Estimated June 23–25</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Timeline -->
+      <div class="ss-card p-4">
+        <h6 style="font-weight:800;margin-bottom:20px">Shipment Timeline</h6>
+        ${[
+          {done:true, time:'June 21, 3:45 PM', title:'Package picked up by courier', loc:'TechZone BD Warehouse, Tejgaon, Dhaka'},
+          {done:true, time:'June 21, 6:20 PM', title:'Package arrived at sorting hub', loc:'Nitto Ponno Logistics Hub, Gazipur'},
+          {done:true, time:'June 22, 8:10 AM', title:'In transit to delivery hub', loc:'Dhanmondi Area Hub, Dhaka'},
+          {done:false, time:'Expected June 23', title:'Out for delivery', loc:'Your area – Dhanmondi, Dhaka'},
+          {done:false, time:'Expected June 23–25', title:'Package delivered', loc:'House 12, Road 5, Dhanmondi'},
+        ].map((e,i,arr)=>`
+        <div class="event-item">
+          <div class="event-line">
+            <div class="event-dot ${e.done?'done':''}"></div>
+            ${i<arr.length-1?'<div class="event-connector"></div>':''}
+          </div>
+          <div style="padding-bottom:${i<arr.length-1?'20':'0'}px;flex:1">
+            <div style="font-size:.85rem;font-weight:700;${!e.done?'color:var(--text-muted)':''}">${e.title}</div>
+            <div style="font-size:.75rem;color:var(--text-muted)">${e.loc}</div>
+            <div style="font-size:.72rem;color:var(--primary);margin-top:2px;font-weight:600">${e.time}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- Right sidebar -->
+    <div class="col-lg-4">
+      <!-- Courier Info -->
+      <div class="courier-card mb-4">
+        <div style="font-size:.78rem;color:rgba(255,255,255,.7);margin-bottom:4px">Courier Service</div>
+        <div style="font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:12px">Pathao Courier</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.7);margin-bottom:4px">Tracking Number</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <code style="background:rgba(255,255,255,.15);padding:6px 12px;border-radius:var(--radius-sm);color:#fff;font-size:.88rem;flex:1">PAT-2026-98471</code>
+          <button onclick="navigator.clipboard?.writeText('PAT-2026-98471');showToast('Tracking number copied!','success')" style="background:rgba(255,255,255,.2);border:none;border-radius:var(--radius-sm);color:#fff;padding:6px 12px;cursor:pointer;font-size:.85rem"><i class="bi bi-clipboard"></i></button>
+        </div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.7);margin-bottom:4px">Estimated Delivery</div>
+        <div style="font-size:.95rem;font-weight:700;color:#FFE066">June 23 – 25, 2026</div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="ss-card p-4 mb-4">
+        <h6 style="font-weight:800;margin-bottom:16px">Order Summary</h6>
+        ${[
+          {img:'photo-1505740420928-5e560c06d30e',name:'Sony WH-1000XM5'},
+          {img:'photo-1592750475338-74b7b21085ab',name:'Samsung Galaxy A55'},
+        ].map(i=>`<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-light)"><img src="https://images.unsplash.com/${i.img}?w=60&q=80" style="width:44px;height:44px;border-radius:var(--radius-sm);object-fit:cover"><div style="font-size:.82rem;font-weight:600;align-self:center">${i.name}</div></div>`).join('')}
+        <div style="font-size:.88rem;font-weight:800;margin-top:12px;color:var(--primary)">Total: ৳64,570</div>
+      </div>
+
+      <!-- Shipment Details -->
+      <div class="ss-card p-4 mb-4">
+        <h6 style="font-weight:800;margin-bottom:14px">Shipment Details</h6>
+        <div style="font-size:.82rem;display:grid;gap:10px">
+          <div><div style="color:var(--text-muted)">Shipped From</div><div style="font-weight:600">TechZone BD, Tejgaon, Dhaka</div></div>
+          <div><div style="color:var(--text-muted)">Ship To</div><div style="font-weight:600">House 12, Road 5, Dhanmondi, Dhaka 1205</div></div>
+          <div class="d-flex gap-3">
+            <div><div style="color:var(--text-muted)">Weight</div><div style="font-weight:600">1.2 kg</div></div>
+            <div><div style="color:var(--text-muted)">Dimensions</div><div style="font-weight:600">25×20×12 cm</div></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-outline-ss w-100 justify-content-center" onclick="showToast('Our support team will contact you soon!','primary')">
+        <i class="bi bi-headset"></i> Need Help?
+      </button>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);setTimeout(()=>{document.getElementById('trackBar').style.width='62%';},300);});
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders – Nitto Ponno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .order-filter-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px;background:var(--card);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:8px}
+    .order-filter-tab{padding:8px 16px;border-radius:var(--radius-md);border:none;background:none;font-size:.83rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .25s;white-space:nowrap}
+    .order-filter-tab.active{background:var(--primary);color:#fff}
+    .order-card{background:var(--card);border:1px solid var(--border-light);border-radius:var(--radius-lg);margin-bottom:16px;overflow:hidden;transition:box-shadow .25s}
+    .order-card:hover{box-shadow:var(--shadow-md)}
+    .order-card-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border-light);flex-wrap:wrap;gap:8px}
+    .order-card-body{padding:16px 20px}
+    .order-thumb{width:56px;height:56px;border-radius:var(--radius-sm);object-fit:cover;border:1px solid var(--border-light)}
+    .order-detail-collapse{background:var(--bg-secondary);border-top:1px solid var(--border-light);padding:16px 20px;display:none}
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<main class="container py-4">
+  <div class="breadcrumb-ss"><a href="../index.html">Home</a><span class="breadcrumb-sep">/</span><a href="./profile.html">My Account</a><span class="breadcrumb-sep">/</span><span>Orders</span></div>
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+    <h1 style="font-size:1.6rem;font-weight:800;margin:0">My Orders <span style="font-size:.95rem;color:var(--text-muted);font-weight:400">(24 total)</span></h1>
+    <div class="d-flex gap-2">
+      <input class="form-control-ss" type="text" placeholder="Search orders..." style="width:200px;padding:8px 12px;font-size:.82rem">
+      <button class="btn-outline-ss" onclick="showToast('Downloading order history...','primary')"><i class="bi bi-download"></i></button>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="order-filter-tabs">
+    <button class="order-filter-tab active" onclick="filterOrders('all',this)">All (24)</button>
+    <button class="order-filter-tab" onclick="filterOrders('pending',this)">Pending (2)</button>
+    <button class="order-filter-tab" onclick="filterOrders('processing',this)">Processing (3)</button>
+    <button class="order-filter-tab" onclick="filterOrders('shipped',this)">Shipped (4)</button>
+    <button class="order-filter-tab" onclick="filterOrders('delivered',this)">Delivered (14)</button>
+    <button class="order-filter-tab" onclick="filterOrders('cancelled',this)">Cancelled (1)</button>
+  </div>
+
+  <!-- Orders -->
+  <div id="ordersList">
+    ${[
+      {id:'SS-2026-48291',date:'June 20, 2026',status:'pending',statusClass:'status-pending',items:[{img:'photo-1505740420928-5e560c06d30e',name:'Sony WH-1000XM5'},{img:'photo-1592750475338-74b7b21085ab',name:'Samsung Galaxy A55'}],total:'৳64,570',payment:'bKash',vendor:'TechZone BD, GadgetWorld'},
+      {id:'SS-2026-41837',date:'June 15, 2026',status:'shipped',statusClass:'status-shipped',items:[{img:'photo-1496181133206-80ce9b88a853',name:'HP Pavilion 15 Laptop'}],total:'৳62,999',payment:'Card',vendor:'TechZone BD'},
+      {id:'SS-2026-38491',date:'June 8, 2026',status:'delivered',statusClass:'status-delivered',items:[{img:'photo-1542291026-7eec264c27ff',name:'Nike Air Max 270'},{img:'photo-1620916566398-39f1143ab7be',name:'Vitamin C Serum'}],total:'৳9,998',payment:'COD',vendor:'FashionHub, GlowBeauty'},
+      {id:'SS-2026-33201',date:'May 28, 2026',status:'delivered',statusClass:'status-delivered',items:[{img:'photo-1523275335684-37898b6baf30',name:'Apple Watch Series 9'}],total:'৳42,000',payment:'Nagad',vendor:'GadgetWorld'},
+      {id:'SS-2026-29847',date:'May 10, 2026',status:'delivered',statusClass:'status-delivered',items:[{img:'photo-1555041469-a586c61ea9bc',name:'L-Shape Sofa'},{img:'photo-1556909114-f6e7ad7d3136',name:'Air Fryer Pro'}],total:'৳52,999',payment:'Card',vendor:'HomeDecor+'},
+      {id:'SS-2026-21032',date:'April 3, 2026',status:'cancelled',statusClass:'status-cancelled',items:[{img:'photo-1516035069371-29a1b244cc32',name:'Canon Camera Kit'}],total:'৳74,999',payment:'bKash',vendor:'TechZone BD'},
+    ].map(o=>`
+    <div class="order-card" data-status="${o.status}">
+      <div class="order-card-header">
+        <div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Order ID</div>
+          <div style="font-weight:800;font-size:.92rem;color:var(--primary)">#${o.id}</div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Date</div>
+          <div style="font-size:.85rem;font-weight:600">${o.date}</div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Payment</div>
+          <div style="font-size:.85rem;font-weight:600">${o.payment}</div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Total</div>
+          <div style="font-size:1rem;font-weight:800;color:var(--primary)">${o.total}</div>
+        </div>
+        <span class="status-badge ${o.statusClass}">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span>
+      </div>
+      <div class="order-card-body">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <div class="d-flex gap-2">${o.items.map(i=>`<img src="https://images.unsplash.com/${i.img}?w=100&q=80" class="order-thumb" alt="${i.name}" title="${i.name}">`).join('')}</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600">${o.items.map(i=>i.name).join(', ')}</div>
+            <div style="font-size:.75rem;color:var(--text-muted)">Vendor: ${o.vendor}</div>
+          </div>
+          <div class="ms-auto d-flex gap-2 flex-wrap">
+            <button class="btn-outline-ss" style="padding:7px 14px;font-size:.78rem" onclick="toggleDetail(this)"><i class="bi bi-chevron-down me-1"></i>Details</button>
+            ${o.status!=='cancelled'?`<a href="./track-order.html" class="btn-primary-ss" style="padding:7px 14px;font-size:.78rem"><i class="bi bi-geo-alt me-1"></i>Track</a>`:''}
+            ${o.status==='delivered'?`<button class="btn-ghost-ss" style="padding:7px 14px;font-size:.78rem" onclick="showToast('Review submitted!','success')"><i class="bi bi-star me-1"></i>Review</button>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="order-detail-collapse">
+        <div class="row g-3" style="font-size:.83rem">
+          <div class="col-md-4"><div style="color:var(--text-muted);margin-bottom:4px">Delivery Address</div><div style="font-weight:600">House 12, Road 5, Dhanmondi<br>Dhaka – 1205</div></div>
+          <div class="col-md-4"><div style="color:var(--text-muted);margin-bottom:4px">Payment Details</div><div style="font-weight:600">${o.payment} · Paid ✅<br>Total: ${o.total}</div></div>
+          <div class="col-md-4"><div style="color:var(--text-muted);margin-bottom:4px">Order Items</div><div style="font-weight:600">${o.items.map(i=>`• ${i.name}`).join('<br>')}</div></div>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);});
+function filterOrders(status,btn){document.querySelectorAll('.order-filter-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.order-card').forEach(c=>{c.style.display=(status==='all'||c.dataset.status===status)?'':'none';});}
+function toggleDetail(btn){const d=btn.closest('.order-card').querySelector('.order-detail-collapse');const isOpen=d.style.display==='block';d.style.display=isOpen?'none':'block';btn.innerHTML=isOpen?'<i class="bi bi-chevron-down me-1"></i>Details':'<i class="bi bi-chevron-up me-1"></i>Hide';}
+</script>
+</body>
+</html>

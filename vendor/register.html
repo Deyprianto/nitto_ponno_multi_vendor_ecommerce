@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Registration – Nitto Ponno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body{min-height:100vh;background:var(--bg)}
+    .vendor-reg-hero{background:linear-gradient(135deg,#0D0B1A 0%,#1a0040 50%,#0D0B1A 100%);padding:50px 20px;position:relative;overflow:hidden}
+    .vendor-reg-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(108,60,225,.25),transparent);border-radius:50%}
+    .benefit-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:20px;text-align:center;transition:all .3s}
+    .benefit-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+    .step-indicator{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:32px}
+    .s-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;transition:all .3s;flex-shrink:0;cursor:default}
+    .s-dot.active{background:var(--primary);color:#fff;box-shadow:0 4px 16px rgba(108,60,225,.4)}
+    .s-dot.done{background:var(--success);color:#fff}
+    .s-dot.pending{background:var(--bg-secondary);color:var(--text-muted);border:2px solid var(--border)}
+    .s-line{width:50px;height:2px;background:var(--border-light)}.s-line.done{background:var(--success)}
+    .step-labels{display:flex;justify-content:space-between;margin-top:8px;margin-bottom:24px}
+    .step-label{font-size:.72rem;font-weight:600;color:var(--text-muted);text-align:center;flex:1}
+    .step-label.active,.step-label.done{color:var(--primary)}
+    .upload-doc-area{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:30px;text-align:center;cursor:pointer;transition:all .3s;position:relative}
+    .upload-doc-area:hover{border-color:var(--primary);background:var(--primary-alpha)}
+    .upload-doc-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+  </style>
+</head>
+<body>
+<!-- Top Bar -->
+<div style="background:linear-gradient(90deg,#6C3CE1,#00C9A7);padding:8px 20px;display:flex;align-items:center;justify-content:space-between">
+  <a href="../index.html" style="font-size:1.2rem;font-weight:800;color:#fff;text-decoration:none">Nitto<span style="color:#FFE066">Ponno</span></a>
+  <div style="display:flex;gap:12px">
+    <button class="topbar-lang-btn" data-lang-toggle><span data-lang-label>বাংলা</span></button>
+    <button class="dark-toggle" data-dark-toggle style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff"><i class="bi bi-moon" data-theme-icon></i></button>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="vendor-reg-hero">
+  <div class="container">
+    <div class="row align-items-center position-relative" style="z-index:1">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <div style="font-size:.8rem;background:rgba(0,201,167,.2);color:var(--accent);border-radius:var(--radius-full);padding:5px 14px;display:inline-block;margin-bottom:14px;font-weight:700">🏪 Become a Seller</div>
+        <h1 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#fff;margin-bottom:14px">Start Selling on<br><span style="color:var(--accent)">Nitto Ponno Today</span></h1>
+        <p style="color:rgba(255,255,255,.75);font-size:.95rem;margin-bottom:28px">Join 500+ verified vendors and reach millions of customers across Bangladesh. Zero listing fees. Grow your business online.</p>
+        <div class="row g-3">
+          ${[['50K+','Active Customers'],['৳0','Listing Fee'],['500+','Verified Vendors'],['24/7','Vendor Support']].map(s=>`<div class="col-6 col-md-3"><div class="benefit-card"><div style="font-size:1.4rem;font-weight:800;color:#fff">${s[0]}</div><div style="font-size:.75rem;color:rgba(255,255,255,.65);margin-top:4px">${s[1]}</div></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80" alt="Vendor" style="width:100%;border-radius:var(--radius-xl);box-shadow:0 30px 80px rgba(0,0,0,.4)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Registration Form -->
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="ss-card p-4 p-md-5">
+        <h3 style="font-weight:800;text-align:center;margin-bottom:8px">Vendor Registration</h3>
+        <p style="text-align:center;color:var(--text-muted);font-size:.88rem;margin-bottom:28px">Complete all 4 steps to activate your vendor account</p>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="s-dot active" id="sd1">1</div><div class="s-line" id="sl1"></div>
+          <div class="s-dot pending" id="sd2">2</div><div class="s-line" id="sl2"></div>
+          <div class="s-dot pending" id="sd3">3</div><div class="s-line" id="sl3"></div>
+          <div class="s-dot pending" id="sd4">4</div>
+        </div>
+        <div class="step-labels">
+          <span class="step-label active" id="slab1">Personal</span>
+          <span class="step-label" id="slab2">Shop</span>
+          <span class="step-label" id="slab3">Documents</span>
+          <span class="step-label" id="slab4">Review</span>
+        </div>
+
+        <!-- Step 1: Personal -->
+        <div id="vstep1">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Full Name *</label><div class="input-icon-wrap"><i class="bi bi-person input-icon"></i><input class="form-control-ss" type="text" placeholder="Your full name" required></div></div>
+            <div class="col-md-6"><label class="form-label">Email Address *</label><div class="input-icon-wrap"><i class="bi bi-envelope input-icon"></i><input class="form-control-ss" type="email" placeholder="your@email.com" required></div></div>
+            <div class="col-md-6"><label class="form-label">Phone Number *</label><div class="input-icon-wrap"><i class="bi bi-telephone input-icon"></i><input class="form-control-ss" type="tel" placeholder="+880 1XXX-XXXXXX" required></div></div>
+            <div class="col-md-6"><label class="form-label">National ID / Passport *</label><div class="input-icon-wrap"><i class="bi bi-card-text input-icon"></i><input class="form-control-ss" type="text" placeholder="NID or Passport number" required></div></div>
+            <div class="col-md-6"><label class="form-label">Password *</label><div class="input-icon-wrap"><i class="bi bi-lock input-icon"></i><input class="form-control-ss" type="password" placeholder="Min 8 characters" required></div></div>
+            <div class="col-md-6"><label class="form-label">Confirm Password *</label><div class="input-icon-wrap"><i class="bi bi-lock-fill input-icon"></i><input class="form-control-ss" type="password" placeholder="Repeat password" required></div></div>
+          </div>
+          <button class="btn-primary-ss mt-4" onclick="nextStep(2)">Next: Shop Info <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>
+
+        <!-- Step 2: Shop Info -->
+        <div id="vstep2" style="display:none">
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label">Shop Name *</label><div class="input-icon-wrap"><i class="bi bi-shop input-icon"></i><input class="form-control-ss" type="text" placeholder="Your shop name" required></div></div>
+            <div class="col-md-6"><label class="form-label">Business Category *</label><select class="form-control-ss"><option value="">Select category...</option><option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option><option>Sports</option><option>Books</option><option>Food</option><option>Other</option></select></div>
+            <div class="col-md-6"><label class="form-label">Business Type</label><select class="form-control-ss"><option>Individual Seller</option><option>Registered Business</option><option>Brand / Manufacturer</option><option>Reseller</option></select></div>
+            <div class="col-12"><label class="form-label">Shop Description *</label><textarea class="form-control-ss" rows="4" placeholder="Describe your shop, products, and what makes you unique..."></textarea></div>
+            <div class="col-12">
+              <label class="form-label">Shop Logo</label>
+              <div class="upload-doc-area"><input type="file" accept="image/*"><i class="bi bi-image" style="font-size:2rem;color:var(--primary);display:block;margin-bottom:8px"></i><div style="font-weight:600;font-size:.88rem">Upload Shop Logo</div><div style="font-size:.75rem;color:var(--text-muted)">Square image, min 200×200px, JPG/PNG</div></div>
+            </div>
+          </div>
+          <div class="d-flex gap-3 mt-4">
+            <button class="btn-ghost-ss" onclick="nextStep(1)"><i class="bi bi-arrow-left me-1"></i> Back</button>
+            <button class="btn-primary-ss" onclick="nextStep(3)">Next: Documents <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3: Documents -->
+        <div id="vstep3" style="display:none">
+          <div class="alert-ss alert-info mb-4"><i class="bi bi-info-circle"></i> Documents are for verification only and will be reviewed by our team within 24 hours.</div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="form-label">National ID (NID) *</label>
+              <div class="upload-doc-area"><input type="file" accept="image/*,.pdf"><i class="bi bi-card-text" style="font-size:2rem;color:var(--primary);display:block;margin-bottom:8px"></i><div style="font-weight:600;font-size:.88rem">Upload NID (Front)</div><div style="font-size:.75rem;color:var(--text-muted)">JPG, PNG or PDF · Max 5MB</div></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">NID Back Side *</label>
+              <div class="upload-doc-area"><input type="file" accept="image/*,.pdf"><i class="bi bi-card-text" style="font-size:2rem;color:var(--accent);display:block;margin-bottom:8px"></i><div style="font-weight:600;font-size:.88rem">Upload NID (Back)</div><div style="font-size:.75rem;color:var(--text-muted)">JPG, PNG or PDF · Max 5MB</div></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Trade License (Optional for businesses)</label>
+              <div class="upload-doc-area"><input type="file" accept="image/*,.pdf"><i class="bi bi-file-earmark-text" style="font-size:2rem;color:var(--warning);display:block;margin-bottom:8px"></i><div style="font-weight:600;font-size:.88rem">Upload Trade License</div><div style="font-size:.75rem;color:var(--text-muted)">JPG, PNG or PDF · Max 5MB</div></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">TIN Certificate (Optional)</label>
+              <div class="upload-doc-area"><input type="file" accept="image/*,.pdf"><i class="bi bi-file-earmark-check" style="font-size:2rem;color:var(--success);display:block;margin-bottom:8px"></i><div style="font-weight:600;font-size:.88rem">Upload TIN Certificate</div><div style="font-size:.75rem;color:var(--text-muted)">JPG, PNG or PDF · Max 5MB</div></div>
+            </div>
+          </div>
+          <div class="d-flex gap-3 mt-4">
+            <button class="btn-ghost-ss" onclick="nextStep(2)"><i class="bi bi-arrow-left me-1"></i> Back</button>
+            <button class="btn-primary-ss" onclick="nextStep(4)">Next: Review <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 4: Review & Submit -->
+        <div id="vstep4" style="display:none">
+          <div class="alert-ss alert-info mb-4"><i class="bi bi-check-circle"></i> Please review your information before submitting.</div>
+          <div class="ss-card p-4 mb-4" style="background:var(--bg-secondary)">
+            <div class="row g-3" style="font-size:.85rem">
+              <div class="col-6"><div style="color:var(--text-muted)">Name</div><div style="font-weight:700">Rahim Uddin (demo)</div></div>
+              <div class="col-6"><div style="color:var(--text-muted)">Email</div><div style="font-weight:700">rahim@email.com</div></div>
+              <div class="col-6"><div style="color:var(--text-muted)">Shop Name</div><div style="font-weight:700">TechZone BD</div></div>
+              <div class="col-6"><div style="color:var(--text-muted)">Category</div><div style="font-weight:700">Electronics</div></div>
+              <div class="col-12"><div style="color:var(--text-muted)">Documents</div><div style="font-weight:700">NID (Front &amp; Back) uploaded ✅</div></div>
+            </div>
+          </div>
+          <label style="display:flex;align-items:flex-start;gap:10px;font-size:.84rem;cursor:pointer;margin-bottom:20px">
+            <input type="checkbox" style="accent-color:var(--primary);margin-top:2px">
+            <span>I agree to Nitto Ponno's <a href="#" style="color:var(--primary)">Vendor Terms &amp; Conditions</a> and confirm that all information provided is accurate.</span>
+          </label>
+          <div class="d-flex gap-3">
+            <button class="btn-ghost-ss" onclick="nextStep(3)"><i class="bi bi-arrow-left me-1"></i> Back</button>
+            <button class="btn-accent-ss" onclick="submitVendorReg()"><i class="bi bi-send"></i> Submit Application</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+function nextStep(n){for(let i=1;i<=4;i++){document.getElementById('vstep'+i).style.display=i===n?'':'none';const d=document.getElementById('sd'+i);d.className='s-dot '+(i<n?'done':i===n?'active':'pending');const l=document.getElementById('slab'+i);if(l)l.className='step-label '+(i<=n?'active':'');if(i<4){const ln=document.getElementById('sl'+i);if(ln)ln.className='s-line '+(i<n?'done':'');}}window.scrollTo({top:0,behavior:'smooth'});}
+function submitVendorReg(){showToast('Application submitted! We will review within 24 hours.','success');setTimeout(()=>window.location.href='./dashboard.html',2000);}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dash-body">
+<div id="sidebar-placeholder"></div>
+<div class="dash-main">
+  <div id="topbar-placeholder"></div>
+  <div class="dash-content">
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card primary"><div class="stat-icon"><i class="bi bi-people"></i></div><div class="stat-value">28,641</div><div class="stat-label">Total Users</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card accent"><div class="stat-icon"><i class="bi bi-person-check"></i></div><div class="stat-value">27,456</div><div class="stat-label">Active</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card warning"><div class="stat-icon"><i class="bi bi-person-plus"></i></div><div class="stat-value">+847</div><div class="stat-label">New This Month</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card cta"><div class="stat-icon"><i class="bi bi-person-slash"></i></div><div class="stat-value">23</div><div class="stat-label">Suspended</div></div></div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="d-flex align-items-center gap-2 flex-wrap mb-4">
+      <div class="input-icon-wrap" style="min-width:240px"><i class="bi bi-search input-icon"></i><input class="form-control-ss" type="text" placeholder="Search by name, email, phone..."></div>
+      <select class="form-control-ss" style="width:auto"><option>All Roles</option><option>Customer</option><option>Vendor</option><option>Admin</option></select>
+      <select class="form-control-ss" style="width:auto"><option>All Status</option><option>Active</option><option>Suspended</option><option>Pending</option></select>
+      <button class="btn-outline-ss ms-auto" onclick="exportUsers()"><i class="bi bi-download"></i> Export</button>
+    </div>
+
+    <!-- Users Table -->
+    <div class="chart-card">
+      <div class="table-responsive">
+        <table class="ss-table">
+          <thead><tr><th><input type="checkbox"></th><th>User</th><th>Role</th><th>Phone</th><th>Joined</th><th>Orders</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${[
+              {id:1,name:'Rahim Uddin',email:'rahim@email.com',role:'Customer',phone:'+880 1712-345678',joined:'Jun 15, 2025',orders:24,status:'active',img:'photo-1535713875002-d1d0cf377fde'},
+              {id:2,name:'Tasfia Rahman',email:'tasfia@email.com',role:'Customer',phone:'+880 1834-521963',joined:'May 20, 2025',orders:12,status:'active',img:'photo-1494790108377-be9c29b29330'},
+              {id:3,name:'Karim Ahmed',email:'karim@techzonebd.com',role:'Vendor',phone:'+880 1612-874512',joined:'Jan 10, 2023',orders:0,status:'active',img:'photo-1570295999919-56ceb5ecca61'},
+              {id:4,name:'Sadia Islam',email:'sadia@fashion.com',role:'Vendor',phone:'+880 1923-741285',joined:'Mar 5, 2024',orders:0,status:'active',img:'photo-1438761681033-6461ffad8d80'},
+              {id:5,name:'Nadia Hossain',email:'nadia@email.com',role:'Customer',phone:'+880 1745-632198',joined:'Apr 22, 2026',orders:3,status:'active',img:'photo-1502685104226-ee32379fefbe'},
+              {id:6,name:'Arif Rahman',email:'arif@email.com',role:'Customer',phone:'+880 1856-210547',joined:'Feb 14, 2026',orders:8,status:'suspended',img:'photo-1472099645785-5658abf4ff4e'},
+              {id:7,name:'Ritu Begum',email:'ritu@email.com',role:'Customer',phone:'+880 1934-521063',joined:'Dec 3, 2025',orders:1,status:'active',img:'photo-1544005313-94ddf0286df2'},
+              {id:8,name:'Admin User',email:'supportnittoponno@gmail.com',role:'Admin',phone:'01643799230',joined:'Jan 1, 2023',orders:0,status:'active',img:'photo-1570295999919-56ceb5ecca61'},
+            ].map(u=>`
+            <tr>
+              <td><input type="checkbox"></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <img src="https://images.unsplash.com/${u.img}?w=50&q=80" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0" alt="${u.name}">
+                  <div><div style="font-size:.85rem;font-weight:700">${u.name}</div><div style="font-size:.72rem;color:var(--text-muted)">${u.email}</div></div>
+                </div>
+              </td>
+              <td><span class="status-badge ${u.role==='Admin'?'status-cancelled':u.role==='Vendor'?'status-shipped':'status-delivered'}" style="font-size:.72rem">${u.role}</span></td>
+              <td style="font-size:.83rem">${u.phone}</td>
+              <td style="font-size:.83rem;color:var(--text-muted)">${u.joined}</td>
+              <td style="font-weight:700;text-align:center">${u.orders}</td>
+              <td><span class="status-badge ${u.status==='active'?'status-delivered':'status-cancelled'}">${u.status}</span></td>
+              <td>
+                <div class="d-flex gap-1">
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem" title="View"><i class="bi bi-eye"></i></button>
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem" title="Edit" onclick="editUser('${u.name}')"><i class="bi bi-pencil"></i></button>
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem;color:var(--warning)" title="${u.status==='active'?'Suspend':'Activate'}" onclick="toggleUserStatus('${u.name}','${u.status}')"><i class="bi bi-${u.status==='active'?'slash-circle':'check-circle'}"></i></button>
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem;color:var(--cta)" title="Delete" onclick="deleteUser('${u.name}')"><i class="bi bi-trash"></i></button>
+                </div>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3 pt-3" style="border-top:1px solid var(--border-light)">
+        <span style="font-size:.82rem;color:var(--text-muted)">Showing 1–8 of 28,641 users</span>
+        <div class="pagination-ss">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button><button class="page-btn">3</button>
+          <span style="padding:0 8px;color:var(--text-muted)">...</span>
+          <button class="page-btn">3,581</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sidebar-placeholder').outerHTML=buildSidebar('admin');
+  document.getElementById('topbar-placeholder').outerHTML=buildDashTopbar('Manage Users','Users / All Users');
+  highlightNav();
+});
+function editUser(n){showToast('Editing user: '+n,'primary');}
+function toggleUserStatus(n,s){showToast(s==='active'?n+' suspended':''+n+' activated',s==='active'?'warning':'success');}
+function deleteUser(n){if(confirm('Delete user '+n+'? This cannot be undone.'))showToast(n+' deleted','warning');}
+function exportUsers(){showToast('Exporting users to CSV...','primary');}
+</script>
+</body>
+</html>

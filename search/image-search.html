@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Search – Nitto Ponno</title>
+  <meta name="description" content="Search for products by uploading a photo. Nitto Ponno's AI-powered image search finds similar products instantly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ai-hero{background:linear-gradient(135deg,#0D0B1A 0%,#1a0040 50%,#0D0B1A 100%);padding:60px 20px;text-align:center;position:relative;overflow:hidden}
+    .ai-hero::before{content:'';position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(108,60,225,.25),transparent);border-radius:50%;pointer-events:none}
+    .ai-hero-title{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:12px}
+    .ai-hero-sub{font-size:1rem;color:rgba(255,255,255,.7);max-width:560px;margin:0 auto 30px}
+    .ai-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(108,60,225,.3);border:1px solid rgba(108,60,225,.5);border-radius:var(--radius-full);padding:6px 16px;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:16px}
+
+    .upload-zone{border:2.5px dashed var(--border);border-radius:var(--radius-xl);padding:60px 30px;text-align:center;transition:all .3s;cursor:pointer;position:relative;background:var(--bg-secondary)}
+    .upload-zone:hover,.upload-zone.drag-over{border-color:var(--primary);background:var(--primary-alpha)}
+    .upload-zone-icon{font-size:3.5rem;margin-bottom:16px;transition:transform .3s}
+    .upload-zone:hover .upload-zone-icon{transform:scale(1.1) translateY(-5px)}
+    .upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+    .processing-state{text-align:center;padding:40px 20px;display:none}
+    .ai-scan-ring{width:160px;height:160px;border-radius:50%;border:3px solid var(--border-light);position:relative;margin:0 auto 24px}
+    .ai-scan-ring::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:4px solid transparent;border-top-color:var(--primary);border-right-color:var(--accent);animation:spinRing 1.2s linear infinite}
+    @keyframes spinRing{to{transform:rotate(360deg)}}
+    .ai-img-preview{width:100%;height:100%;border-radius:50%;object-fit:cover}
+    .scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--primary),var(--accent),transparent);border-radius:99px;animation:scanMove 1.5s ease-in-out infinite}
+    @keyframes scanMove{0%,100%{top:10%}50%{top:85%}}
+    .progress-msg{font-size:.88rem;color:var(--primary);font-weight:600;min-height:24px}
+    .dot-anim::after{content:'';animation:dots 1.5s infinite}
+    @keyframes dots{0%{content:''}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+
+    .similarity-badge{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border-radius:var(--radius-full);padding:3px 10px;font-size:.7rem;font-weight:800;z-index:2}
+    .results-section{display:none;margin-top:40px}
+    .cat-filter-pill{padding:6px 16px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--card);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .25s;color:var(--text-muted)}
+    .cat-filter-pill:hover,.cat-filter-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .how-step{text-align:center;padding:24px}
+    .how-step-num{width:48px;height:48px;border-radius:50%;background:var(--primary-alpha);border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:var(--primary);margin:0 auto 14px}
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+
+<!-- AI Hero -->
+<div class="ai-hero">
+  <div class="ai-badge">✨ AI-Powered Feature</div>
+  <h1 class="ai-hero-title">Search by Image</h1>
+  <p class="ai-hero-sub">Upload any product photo and our AI will instantly find similar products from thousands of verified vendors.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <div style="background:rgba(255,255,255,.08);border-radius:var(--radius-full);padding:6px 16px;font-size:.8rem;color:rgba(255,255,255,.8)">📸 Photo Upload</div>
+    <div style="background:rgba(255,255,255,.08);border-radius:var(--radius-full);padding:6px 16px;font-size:.8rem;color:rgba(255,255,255,.8)">📱 Camera Capture</div>
+    <div style="background:rgba(255,255,255,.08);border-radius:var(--radius-full);padding:6px 16px;font-size:.8rem;color:rgba(255,255,255,.8)">⚡ Instant Results</div>
+  </div>
+</div>
+
+<main class="container py-5">
+  <!-- Upload Zone -->
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <!-- Initial Upload State -->
+      <div id="uploadState">
+        <div class="upload-zone" id="dropZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+          <input type="file" id="fileInput" accept="image/*" onchange="handleFile(this.files[0])">
+          <div class="upload-zone-icon">📸</div>
+          <h4 style="font-weight:800;margin-bottom:8px">Drop your product image here</h4>
+          <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:20px">or click anywhere in this box to browse files</p>
+          <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:20px">
+            <div style="height:1px;width:60px;background:var(--border)"></div>
+            <span style="font-size:.8rem;color:var(--text-muted)">OR</span>
+            <div style="height:1px;width:60px;background:var(--border)"></div>
+          </div>
+          <div><button type="button" class="btn-primary-ss" onclick="event.stopPropagation();document.getElementById('fileInput').click()" style="pointer-events:all"><i class="bi bi-cloud-upload"></i> Browse Files</button></div>
+          <p style="font-size:.75rem;color:var(--text-muted);margin-top:16px">Supported: JPG, PNG, WEBP, GIF · Max 10MB</p>
+        </div>
+
+        <!-- Camera Capture (if supported) -->
+        <div class="text-center mt-4">
+          <button class="btn-outline-ss" id="cameraBtn" onclick="captureCamera()"><i class="bi bi-camera me-2"></i>Use Camera</button>
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="handleFile(this.files[0])" style="display:none">
+        </div>
+
+        <!-- How it works -->
+        <div class="ss-card p-4 mt-4">
+          <h5 style="font-weight:800;text-align:center;margin-bottom:24px">How Image Search Works</h5>
+          <div class="row g-0">
+            <div class="col-3 how-step">
+              <div class="how-step-num">1</div>
+              <div style="font-size:.82rem;font-weight:700">Upload Photo</div>
+              <div style="font-size:.73rem;color:var(--text-muted);margin-top:4px">Take or upload any product image</div>
+            </div>
+            <div class="col-3 how-step">
+              <div class="how-step-num">2</div>
+              <div style="font-size:.82rem;font-weight:700">AI Analyzes</div>
+              <div style="font-size:.73rem;color:var(--text-muted);margin-top:4px">Our AI detects product features</div>
+            </div>
+            <div class="col-3 how-step">
+              <div class="how-step-num">3</div>
+              <div style="font-size:.82rem;font-weight:700">Find Matches</div>
+              <div style="font-size:.73rem;color:var(--text-muted);margin-top:4px">Similar items found instantly</div>
+            </div>
+            <div class="col-3 how-step">
+              <div class="how-step-num">4</div>
+              <div style="font-size:.82rem;font-weight:700">Shop!</div>
+              <div style="font-size:.73rem;color:var(--text-muted);margin-top:4px">Compare prices and buy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Processing State -->
+      <div class="processing-state ss-card p-5" id="processingState">
+        <div class="ai-scan-ring">
+          <img id="previewImg" class="ai-img-preview" src="" alt="Uploaded product">
+          <div class="scan-line"></div>
+        </div>
+        <h4 style="font-weight:800;margin-bottom:8px">Analyzing with AI...</h4>
+        <div class="progress-msg dot-anim" id="progressMsg">Detecting product</div>
+        <div style="width:100%;max-width:300px;margin:20px auto;height:6px;background:var(--border-light);border-radius:99px;overflow:hidden">
+          <div id="aiProgressBar" style="height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent));width:0%;transition:width .8s ease"></div>
+        </div>
+        <p style="font-size:.8rem;color:var(--text-muted)">This usually takes 2–5 seconds</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div class="results-section" id="resultsSection">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+      <div>
+        <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:4px">🎯 12 Similar Products Found</h2>
+        <p style="color:var(--text-muted);font-size:.85rem">Best matches based on visual similarity</p>
+      </div>
+      <button class="btn-outline-ss" onclick="resetSearch()"><i class="bi bi-arrow-repeat"></i> New Search</button>
+    </div>
+
+    <!-- Filter Pills -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+      <button class="cat-filter-pill active" onclick="this.closest('div').querySelectorAll('.cat-filter-pill').forEach(b=>b.classList.remove('active'));this.classList.add('active')">All Results (12)</button>
+      <button class="cat-filter-pill" onclick="this.closest('div').querySelectorAll('.cat-filter-pill').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Electronics (8)</button>
+      <button class="cat-filter-pill" onclick="this.closest('div').querySelectorAll('.cat-filter-pill').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Accessories (4)</button>
+    </div>
+
+    <div class="row g-3">
+      ${[
+        {id:'r1',name:'Sony WH-1000XM5 Headphones',price:8999,orig:16500,disc:45,match:98,img:'photo-1505740420928-5e560c06d30e',vendor:'TechZone BD'},
+        {id:'r2',name:'Apple AirPods Pro 2nd Gen',price:22999,orig:32000,disc:28,match:87,img:'photo-1484704849700-f032a568e944',vendor:'GadgetWorld'},
+        {id:'r3',name:'Bose QuietComfort 45',price:31999,orig:42000,disc:24,match:84,img:'photo-1546435770-a3e426bf472b',vendor:'GadgetWorld'},
+        {id:'r4',name:'JBL Tune 510BT Wireless',price:4499,orig:6000,disc:25,match:79,img:'photo-1505740420928-5e560c06d30e',vendor:'TechZone BD'},
+        {id:'r5',name:'Sennheiser HD 560S Open Back',price:14999,orig:18000,disc:17,match:72,img:'photo-1583394838336-acd977736f90',vendor:'AudioZone'},
+        {id:'r6',name:'Sony WH-CH720N Wireless',price:7999,orig:11000,disc:27,match:68,img:'photo-1505740420928-5e560c06d30e',vendor:'TechZone BD'},
+        {id:'r7',name:'Jabra Evolve2 55 Business',price:18999,orig:24000,disc:21,match:65,img:'photo-1484704849700-f032a568e944',vendor:'AudioZone'},
+        {id:'r8',name:'Anker Soundcore Q45 ANC',price:5499,orig:7000,disc:21,match:61,img:'photo-1546435770-a3e426bf472b',vendor:'GadgetWorld'},
+        {id:'r9',name:'Marshall Major IV Wireless',price:11999,orig:14500,disc:17,match:59,img:'photo-1505740420928-5e560c06d30e',vendor:'MusicHub'},
+        {id:'r10',name:'Audio-Technica ATH-M50xBT2',price:13499,orig:16000,disc:16,match:55,img:'photo-1583394838336-acd977736f90',vendor:'AudioZone'},
+        {id:'r11',name:'Skullcandy Crusher Evo',price:8999,orig:12000,disc:25,match:52,img:'photo-1546435770-a3e426bf472b',vendor:'MusicHub'},
+        {id:'r12',name:'Razer Opus X Gaming Headset',price:9999,orig:13000,disc:23,match:48,img:'photo-1505740420928-5e560c06d30e',vendor:'GadgetWorld'},
+      ].map(p=>`
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card" onclick="window.location.href='../products/detail.html'" style="cursor:pointer">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/${p.img}?w=400&q=80" alt="${p.name}" loading="lazy">
+            <div class="similarity-badge">${p.match}% Match</div>
+            <div class="product-card-badges" style="right:8px;left:auto"><span class="badge-discount">-${p.disc}%</span></div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-vendor"><i class="bi bi-shop"></i> ${p.vendor}</div>
+            <div class="product-card-title">${p.name}</div>
+            <div class="product-card-price"><span class="price-current">৳${p.price.toLocaleString()}</span><span class="price-original">৳${p.orig.toLocaleString()}</span></div>
+          </div>
+          <div class="product-card-footer"><button class="btn-add-cart" data-add-cart data-product-id="${p.id}" data-product-name="${p.name}" data-product-price="${p.price}" data-product-image="https://images.unsplash.com/${p.img}?w=400&q=80" data-product-vendor="${p.vendor}" onclick="event.stopPropagation()"><i class="bi bi-bag-plus"></i> Add to Cart</button></div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);});
+
+function handleFile(file){
+  if(!file||!file.type.startsWith('image/'))return showToast('Please upload an image file','error');
+  if(file.size>10*1024*1024)return showToast('File too large! Max 10MB','error');
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('previewImg').src=e.target.result;
+    startProcessing();
+  };
+  reader.readAsDataURL(file);
+}
+
+function startProcessing(){
+  document.getElementById('uploadState').style.display='none';
+  document.getElementById('processingState').style.display='block';
+  const msgs=['Detecting product type...','Analyzing visual features...','Searching catalog of 50,000+ products...','Calculating similarity scores...','Found matching products!'];
+  let i=0;const bar=document.getElementById('aiProgressBar');const msg=document.getElementById('progressMsg');
+  const interval=setInterval(()=>{
+    if(i<msgs.length){msg.textContent=msgs[i];bar.style.width=((i+1)/msgs.length*100)+'%';i++;}
+    else{clearInterval(interval);setTimeout(showResults,600);}
+  },600);
+}
+
+function showResults(){
+  document.getElementById('processingState').style.display='none';
+  document.getElementById('resultsSection').style.display='block';
+  document.getElementById('resultsSection').scrollIntoView({behavior:'smooth',block:'start'});
+  showToast('12 similar products found! 🎯','success');
+}
+
+function resetSearch(){
+  document.getElementById('uploadState').style.display='block';
+  document.getElementById('processingState').style.display='none';
+  document.getElementById('resultsSection').style.display='none';
+  document.getElementById('fileInput').value='';
+  document.getElementById('aiProgressBar').style.width='0%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function handleDragOver(e){e.preventDefault();document.getElementById('dropZone').classList.add('drag-over');}
+function handleDragLeave(e){document.getElementById('dropZone').classList.remove('drag-over');}
+function handleDrop(e){e.preventDefault();document.getElementById('dropZone').classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f)handleFile(f);}
+function captureCamera(){document.getElementById('cameraInput').click();}
+</script>
+</body>
+</html>

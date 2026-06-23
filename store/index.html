@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone BD – Nitto Ponno Store</title>
+  <meta name="description" content="Shop from TechZone BD on Nitto Ponno. Verified vendor with 1,240+ electronics products and 15K+ happy customers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .store-hero{position:relative;border-radius:var(--radius-xl);overflow:hidden;margin-bottom:0}
+    .store-banner-img{width:100%;height:240px;object-fit:cover}
+    .store-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,.1))}
+    .store-avatar{width:90px;height:90px;border-radius:50%;border:4px solid var(--bg);object-fit:cover;box-shadow:var(--shadow-lg)}
+    .store-avatar-wrap{position:absolute;bottom:-40px;left:28px}
+    .store-tab-nav{display:flex;gap:0;border-bottom:2px solid var(--border-light);margin-bottom:24px}
+    .store-tab-btn{padding:12px 24px;border:none;border-bottom:3px solid transparent;background:none;font-weight:700;font-size:.88rem;color:var(--text-muted);cursor:pointer;transition:all .25s;margin-bottom:-2px}
+    .store-tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+    .store-stat{text-align:center;padding:14px;background:var(--bg-secondary);border-radius:var(--radius-md)}
+    .store-stat-val{font-size:1.3rem;font-weight:800;color:var(--primary)}
+    .store-stat-lab{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<main class="container py-4">
+  <!-- Store Hero -->
+  <div class="ss-card overflow-hidden mb-4" style="padding:0">
+    <div class="store-hero">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80" class="store-banner-img" alt="TechZone BD Banner">
+      <div class="store-hero-overlay"></div>
+      <div class="store-avatar-wrap">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=180&q=80" class="store-avatar" alt="TechZone BD">
+      </div>
+    </div>
+    <div style="padding:52px 28px 24px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h1 style="font-size:1.5rem;font-weight:800;margin:0">TechZone BD</h1>
+          <span style="background:rgba(34,197,94,.12);color:var(--success);border-radius:var(--radius-full);padding:3px 12px;font-size:.75rem;font-weight:700"><i class="bi bi-patch-check-fill me-1"></i>Verified Vendor</span>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-muted);margin-top:6px">Electronics & Gadgets · Member since Jan 2023</div>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap">
+          <div style="color:var(--warning);font-size:.9rem">★★★★★ <span style="color:var(--text-muted);font-size:.8rem">(4.9 · 3,241 reviews)</span></div>
+          <div style="font-size:.82rem;color:var(--text-muted)"><i class="bi bi-people me-1"></i>12,450 followers</div>
+          <div style="font-size:.82rem;color:var(--success)"><i class="bi bi-clock me-1"></i>Responds in &lt;2 hrs</div>
+        </div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button id="followBtn" class="btn-outline-ss" onclick="toggleFollow()"><i class="bi bi-person-plus"></i> Follow</button>
+        <button class="btn-primary-ss" onclick="showToast('Opening chat with TechZone BD...','primary')"><i class="bi bi-chat-dots"></i> Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Main -->
+    <div class="col-lg-9">
+      <!-- Tabs -->
+      <div class="store-tab-nav">
+        <button class="store-tab-btn active" onclick="storeTab(this,'tabProducts')">Products (1,240)</button>
+        <button class="store-tab-btn" onclick="storeTab(this,'tabAbout')">About</button>
+        <button class="store-tab-btn" onclick="storeTab(this,'tabReviews')">Reviews (3,241)</button>
+      </div>
+
+      <!-- Products Tab -->
+      <div id="tabProducts">
+        <div class="d-flex gap-2 mb-4 flex-wrap">
+          ${['All','Smartphones','Laptops','Headphones','Cameras','Tablets','Smart Watches'].map((c,i)=>`<button class="product-tab-btn ${i===0?'active':''}" onclick="this.closest('div').querySelectorAll('.product-tab-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${c}</button>`).join('')}
+        </div>
+        <div class="row g-3">
+          ${[
+            {id:'s1',name:'Sony WH-1000XM5 Headphones',price:8999,orig:16500,disc:45,img:'photo-1505740420928-5e560c06d30e',rating:4.5,reviews:2341},
+            {id:'s2',name:'HP Pavilion 15 Core i5 Laptop',price:62999,orig:84999,disc:25,img:'photo-1496181133206-80ce9b88a853',rating:5,reviews:432},
+            {id:'s3',name:'Canon EOS M50 Mark II Camera',price:74999,orig:89999,disc:17,img:'photo-1516035069371-29a1b244cc32',rating:4.5,reviews:234},
+            {id:'s4',name:'Samsung Galaxy A55 5G 256GB',price:34999,orig:49999,disc:30,img:'photo-1592750475338-74b7b21085ab',rating:5,reviews:1872},
+            {id:'s5',name:'Apple Watch Series 9 GPS',price:42000,orig:70000,disc:40,img:'photo-1523275335684-37898b6baf30',rating:5,reviews:3211},
+            {id:'s6',name:'Xiaomi POCO X5 Pro 5G 256GB',price:28999,orig:39999,disc:28,img:'photo-1511707171634-5f897ff02aa9',rating:4.5,reviews:1234},
+          ].map(p=>`
+          <div class="col-6 col-md-4">
+            <div class="product-card" onclick="window.location.href='../products/detail.html'" style="cursor:pointer">
+              <div class="product-card-img"><img src="https://images.unsplash.com/${p.img}?w=400&q=80" alt="${p.name}" loading="lazy"><div class="product-card-badges"><span class="badge-discount">-${p.disc}%</span></div></div>
+              <div class="product-card-body">
+                <div class="product-card-title">${p.name}</div>
+                <div class="product-card-stars">${'<i class="bi bi-star-fill star"></i>'.repeat(Math.floor(p.rating))}${p.rating%1?'<i class="bi bi-star-half star"></i>':''}<span class="star-count">(${p.reviews.toLocaleString()})</span></div>
+                <div class="product-card-price"><span class="price-current">৳${p.price.toLocaleString()}</span><span class="price-original">৳${p.orig.toLocaleString()}</span></div>
+              </div>
+              <div class="product-card-footer"><button class="btn-add-cart" data-add-cart data-product-id="${p.id}" data-product-name="${p.name}" data-product-price="${p.price}" data-product-image="https://images.unsplash.com/${p.img}?w=400&q=80" data-product-vendor="TechZone BD" onclick="event.stopPropagation()"><i class="bi bi-bag-plus"></i> Add to Cart</button></div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- About Tab -->
+      <div id="tabAbout" style="display:none">
+        <div class="ss-card p-4">
+          <h5 style="font-weight:800;margin-bottom:16px">About TechZone BD</h5>
+          <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:20px">TechZone BD is Bangladesh's leading electronics retailer, bringing you the latest gadgets, smartphones, laptops, cameras, and accessories at competitive prices. We partner directly with top brands like Sony, Samsung, Apple, HP, and Canon to bring you genuine products with official warranties.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-6"><div style="font-size:.85rem"><i class="bi bi-geo-alt me-2 text-primary"></i>Tejgaon Industrial Area, Dhaka</div></div>
+            <div class="col-6"><div style="font-size:.85rem"><i class="bi bi-telephone me-2 text-primary"></i>01643799230</div></div>
+            <div class="col-6"><div style="font-size:.85rem"><i class="bi bi-envelope me-2 text-primary"></i>supportnittoponno@gmail.com</div></div>
+            <div class="col-6"><div style="font-size:.85rem"><i class="bi bi-globe me-2 text-primary"></i>www.techzonebd.com</div></div>
+          </div>
+          <h6 style="font-weight:700;margin-bottom:12px">Our Policies</h6>
+          <div class="row g-3">
+            <div class="col-md-4"><div class="ss-card p-3 text-center"><div style="font-size:1.5rem;margin-bottom:8px">🔄</div><div style="font-size:.85rem;font-weight:700">7-Day Returns</div><div style="font-size:.75rem;color:var(--text-muted)">Hassle-free returns within 7 days</div></div></div>
+            <div class="col-md-4"><div class="ss-card p-3 text-center"><div style="font-size:1.5rem;margin-bottom:8px">🛡️</div><div style="font-size:.85rem;font-weight:700">Genuine Products</div><div style="font-size:.75rem;color:var(--text-muted)">100% authentic with warranty</div></div></div>
+            <div class="col-md-4"><div class="ss-card p-3 text-center"><div style="font-size:1.5rem;margin-bottom:8px">🚚</div><div style="font-size:.85rem;font-weight:700">Fast Shipping</div><div style="font-size:.75rem;color:var(--text-muted)">Same-day dispatch for orders before 2PM</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Tab -->
+      <div id="tabReviews" style="display:none">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="ss-card p-4 text-center">
+              <div style="font-size:3.5rem;font-weight:800;color:var(--primary);line-height:1">4.9</div>
+              <div style="color:var(--warning);font-size:1.3rem;margin:8px 0">★★★★★</div>
+              <div style="font-size:.82rem;color:var(--text-muted)">3,241 customer reviews</div>
+              <div style="margin-top:16px">
+                ${[5,4,3,2,1].map((s,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:.75rem;width:16px;text-align:right;color:var(--text-muted)">${s}</span><div style="flex:1;height:6px;border-radius:99px;background:var(--bg-secondary);overflow:hidden"><div style="height:100%;border-radius:99px;background:var(--warning);width:${[78,15,4,2,1][i]}%"></div></div><span style="font-size:.72rem;color:var(--text-muted);width:28px">${[78,15,4,2,1][i]}%</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            ${[
+              {name:'Tasfia Rahman',rating:5,date:'June 10',text:'Excellent service! Package arrived next day and product is 100% genuine. TechZone BD is my go-to shop on Nitto Ponno.',img:'photo-1494790108377-be9c29b29330'},
+              {name:'Karim Ahmed',rating:5,date:'May 28',text:'Ordered a HP laptop and it arrived perfectly packed. Great pricing and fast delivery. Highly recommend!',img:'photo-1570295999919-56ceb5ecca61'},
+              {name:'Sadia Islam',rating:4,date:'May 15',text:'Good vendor overall. Products are genuine. Delivery was slightly delayed but support team was helpful.',img:'photo-1438761681033-6461ffad8d80'},
+              {name:'Rahim Uddin',rating:5,date:'April 30',text:'Bought Sony headphones – amazing deal! Saved ৳7,501 compared to retail. Will definitely buy again.',img:'photo-1535713875002-d1d0cf377fde'},
+            ].map(r=>`
+            <div class="ss-card p-4 mb-3">
+              <div class="d-flex gap-3 mb-2">
+                <img src="https://images.unsplash.com/${r.img}?w=50&q=80" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0" alt="${r.name}">
+                <div class="flex-grow-1">
+                  <div style="font-weight:700;font-size:.88rem">${r.name}</div>
+                  <div style="font-size:.75rem;color:var(--text-muted)">${r.date}</div>
+                </div>
+                <div style="color:var(--warning)">${'★'.repeat(r.rating)}</div>
+              </div>
+              <p style="font-size:.85rem;color:var(--text-secondary);margin:0">${r.text}</p>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      <div class="ss-card p-4 mb-4">
+        <h6 style="font-weight:800;margin-bottom:16px">Store Stats</h6>
+        <div class="d-grid gap-2">
+          <div class="store-stat"><div class="store-stat-val">1,240+</div><div class="store-stat-lab">Total Products</div></div>
+          <div class="store-stat"><div class="store-stat-val">15K+</div><div class="store-stat-lab">Happy Customers</div></div>
+          <div class="store-stat"><div class="store-stat-val">Jan 2023</div><div class="store-stat-lab">Member Since</div></div>
+          <div class="store-stat"><div class="store-stat-val">98%</div><div class="store-stat-lab">Response Rate</div></div>
+          <div class="store-stat"><div class="store-stat-val">4.9★</div><div class="store-stat-lab">Average Rating</div></div>
+        </div>
+      </div>
+      <div class="ss-card p-4">
+        <h6 style="font-weight:800;margin-bottom:12px">Top Categories</h6>
+        ${['Smartphones (342)','Laptops (187)','Headphones (234)','Cameras (98)','Tablets (76)','Smart Watches (145)'].map(c=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light);font-size:.83rem"><span style="color:var(--text-secondary)">${c.split(' (')[0]}</span><span style="font-weight:700;color:var(--text-muted)">${c.split('(')[1]?.replace(')','')}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);});
+function storeTab(btn,id){document.querySelectorAll('.store-tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['tabProducts','tabAbout','tabReviews'].forEach(t=>document.getElementById(t).style.display=t===id?'':'none');}
+let following=false;
+function toggleFollow(){following=!following;const btn=document.getElementById('followBtn');btn.innerHTML=following?'<i class="bi bi-person-check-fill"></i> Following':'<i class="bi bi-person-plus"></i> Follow';btn.classList.toggle('btn-primary-ss',following);btn.classList.toggle('btn-outline-ss',!following);showToast(following?'Following TechZone BD!':'Unfollowed TechZone BD',following?'success':'warning');}
+</script>
+</body>
+</html>

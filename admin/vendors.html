@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Vendors – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dash-body">
+<div id="sidebar-placeholder"></div>
+<div class="dash-main">
+  <div id="topbar-placeholder"></div>
+  <div class="dash-content">
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:4px;background:var(--card);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:6px;margin-bottom:24px;width:fit-content">
+      <button class="order-filter-tab active" onclick="switchVendorTab(this,'approved')">Approved (542)</button>
+      <button class="order-filter-tab" onclick="switchVendorTab(this,'pending')">Pending (3) <span class="dash-badge ms-1">3</span></button>
+      <button class="order-filter-tab" onclick="switchVendorTab(this,'suspended')">Suspended (8)</button>
+    </div>
+    <style>.order-filter-tab{padding:8px 16px;border-radius:var(--radius-md);border:none;background:none;font-size:.83rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .25s}.order-filter-tab.active{background:var(--primary);color:#fff}</style>
+
+    <!-- Toolbar -->
+    <div class="d-flex align-items-center gap-2 flex-wrap mb-4">
+      <div class="input-icon-wrap"><i class="bi bi-search input-icon"></i><input class="form-control-ss" type="text" placeholder="Search vendors..."></div>
+      <select class="form-control-ss" style="width:auto"><option>All Categories</option><option>Electronics</option><option>Fashion</option><option>Food</option></select>
+    </div>
+
+    <!-- Pending Approvals (shown first) -->
+    <div id="tab-pending">
+      <h6 style="font-weight:800;margin-bottom:16px;color:var(--warning)"><i class="bi bi-clock-history me-2"></i>Pending Vendor Applications</h6>
+      ${[
+        {name:'NovaTech Ltd.',email:'nova@tech.com',cat:'Electronics',desc:'Bangladesh-based electronics importer with 5 years experience.',applied:'Jun 20, 2026',nid:'submitted',trade:'submitted'},
+        {name:'StyleBD Fashion',email:'style@bd.com',cat:'Fashion',desc:'Online fashion retailer specializing in traditional Bangladeshi clothing.',applied:'Jun 19, 2026',nid:'submitted',trade:'pending'},
+        {name:'GreenGrocer Online',email:'green@grocer.com',cat:'Food & Grocery',desc:'Fresh organic produce direct from local farms in Rajshahi.',applied:'Jun 18, 2026',nid:'submitted',trade:'submitted'},
+      ].map(v=>`
+      <div class="chart-card mb-3">
+        <div class="d-flex align-items-start gap-4 flex-wrap">
+          <div style="width:64px;height:64px;border-radius:var(--radius-md);background:var(--primary-alpha);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:var(--primary);flex-shrink:0">${v.name.charAt(0)}</div>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+              <span style="font-size:1rem;font-weight:800">${v.name}</span>
+              <span class="status-badge status-pending">Pending Review</span>
+            </div>
+            <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:8px">${v.email} · Category: ${v.cat} · Applied: ${v.applied}</div>
+            <p style="font-size:.84rem;color:var(--text-secondary);margin-bottom:12px">${v.desc}</p>
+            <div class="d-flex gap-3 flex-wrap" style="font-size:.78rem">
+              <span><i class="bi bi-card-text me-1 text-primary"></i>NID: <strong>${v.nid}</strong></span>
+              <span><i class="bi bi-file-earmark-text me-1 text-primary"></i>Trade License: <strong>${v.trade}</strong></span>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <button class="btn-primary-ss" onclick="approveVendorFull('${v.name}')"><i class="bi bi-check-circle"></i> Approve</button>
+            <button class="btn-ghost-ss" onclick="showToast('Review documents for '+encodeURIComponent('${v.name}'),'primary')"><i class="bi bi-file-earmark-text"></i> View Docs</button>
+            <button class="btn-ghost-ss" style="color:var(--cta)" onclick="rejectVendor('${v.name}')"><i class="bi bi-x-circle"></i> Reject</button>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>
+
+    <!-- Approved Vendors -->
+    <div id="tab-approved" style="display:none">
+      <div class="chart-card">
+        <div class="table-responsive">
+          <table class="ss-table">
+            <thead><tr><th>Vendor</th><th>Category</th><th>Products</th><th>Revenue</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${[
+                {name:'TechZone BD',email:'info@techzonebd.com',cat:'Electronics',prods:86,rev:'৳2,84,320',rating:'4.9★',status:'active'},
+                {name:'GadgetWorld',email:'hello@gadgetworld.com',cat:'Electronics',prods:124,rev:'৳1,92,840',rating:'4.8★',status:'active'},
+                {name:'FashionHub',email:'shop@fashionhub.com',cat:'Fashion',prods:342,rev:'৳1,45,230',rating:'4.7★',status:'active'},
+                {name:'HomeDecor+',email:'info@homedecor.com',cat:'Home & Living',prods:78,rev:'৳98,450',rating:'4.6★',status:'active'},
+                {name:'GlowBeauty',email:'glow@beauty.com',cat:'Beauty',prods:156,rev:'৳72,180',rating:'4.9★',status:'active'},
+                {name:'SportZone',email:'sport@zone.com',cat:'Sports',prods:93,rev:'৳54,320',rating:'4.5★',status:'active'},
+              ].map(v=>`
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><div style="width:34px;height:34px;border-radius:50%;background:var(--primary-alpha);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;color:var(--primary)">${v.name.charAt(0)}</div><div><div style="font-size:.85rem;font-weight:700">${v.name}</div><div style="font-size:.72rem;color:var(--text-muted)">${v.email}</div></div></div></td>
+                <td style="font-size:.83rem">${v.cat}</td>
+                <td style="font-weight:700;text-align:center">${v.prods}</td>
+                <td style="font-weight:700;color:var(--success)">${v.rev}</td>
+                <td style="color:var(--warning);font-weight:700">${v.rating}</td>
+                <td><span class="status-badge status-delivered">Active</span></td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <a href="../store/index.html" class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem" target="_blank"><i class="bi bi-eye"></i></a>
+                    <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem;color:var(--warning)" onclick="suspendVendor('${v.name}')"><i class="bi bi-slash-circle"></i></button>
+                  </div>
+                </td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suspended -->
+    <div id="tab-suspended" style="display:none">
+      <div class="chart-card p-4 text-center">
+        <div style="font-size:3rem;margin-bottom:12px">🚫</div>
+        <h5 style="font-weight:700">8 Suspended Vendors</h5>
+        <p style="color:var(--text-muted);font-size:.88rem">These vendors are currently suspended and cannot sell on Nitto Ponno.</p>
+        <button class="btn-outline-ss mt-2" onclick="showToast('Loading suspended vendors...','primary')">Load Suspended Vendors</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sidebar-placeholder').outerHTML=buildSidebar('admin');
+  document.getElementById('topbar-placeholder').outerHTML=buildDashTopbar('Manage Vendors','Vendors / Approvals & Management');
+  highlightNav();
+});
+function switchVendorTab(btn,tab){document.querySelectorAll('.order-filter-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['pending','approved','suspended'].forEach(t=>document.getElementById('tab-'+t).style.display=t===tab?'':'none');}
+function approveVendorFull(name){showToast(name+' approved! Welcome to Nitto Ponno ✅','success');}
+function rejectVendor(name){if(confirm('Reject '+name+'?'))showToast(name+' application rejected','warning');}
+function suspendVendor(name){if(confirm('Suspend '+name+'?'))showToast(name+' has been suspended','warning');}
+</script>
+</body>
+</html>

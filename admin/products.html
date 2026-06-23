@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Products – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dash-body">
+<div id="sidebar-placeholder"></div>
+<div class="dash-main">
+  <div id="topbar-placeholder"></div>
+  <div class="dash-content">
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card primary"><div class="stat-icon"><i class="bi bi-box-seam"></i></div><div class="stat-value">31,840</div><div class="stat-label">Total Products</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card accent"><div class="stat-icon"><i class="bi bi-eye"></i></div><div class="stat-value">29,124</div><div class="stat-label">Published</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card warning"><div class="stat-icon"><i class="bi bi-file-earmark"></i></div><div class="stat-value">2,341</div><div class="stat-label">Pending Review</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card cta"><div class="stat-icon"><i class="bi bi-x-circle"></i></div><div class="stat-value">375</div><div class="stat-label">Rejected</div></div></div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="d-flex align-items-center gap-2 flex-wrap mb-4">
+      <div class="input-icon-wrap" style="min-width:260px"><i class="bi bi-search input-icon"></i><input class="form-control-ss" type="text" placeholder="Search products..."></div>
+      <select class="form-control-ss" style="width:auto"><option>All Categories</option><option>Electronics</option><option>Fashion</option><option>Home & Living</option></select>
+      <select class="form-control-ss" style="width:auto"><option>All Vendors</option><option>TechZone BD</option><option>GadgetWorld</option><option>FashionHub</option></select>
+      <select class="form-control-ss" style="width:auto" id="productStatusFilter" onchange="filterProducts(this.value)"><option value="">All Status</option><option value="published">Published</option><option value="pending">Pending Review</option><option value="rejected">Rejected</option></select>
+      <button class="btn-outline-ss ms-auto" onclick="showToast('Exporting product list...','primary')"><i class="bi bi-download"></i> Export</button>
+    </div>
+
+    <!-- Products Table -->
+    <div class="chart-card">
+      <div class="table-responsive">
+        <table class="ss-table">
+          <thead><tr><th><input type="checkbox" onchange="document.querySelectorAll('.prow-check').forEach(c=>c.checked=this.checked)"></th><th>Product</th><th>Vendor</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="productsTbody">
+            ${[
+              {id:1,name:'Sony WH-1000XM5 Headphones',vendor:'TechZone BD',cat:'Electronics',price:'৳8,999',stock:'23 in stock',status:'published',img:'photo-1505740420928-5e560c06d30e'},
+              {id:2,name:'Samsung Galaxy A55 5G 256GB',vendor:'GadgetWorld',cat:'Electronics',price:'৳34,999',stock:'45 in stock',status:'published',img:'photo-1592750475338-74b7b21085ab'},
+              {id:3,name:'HP Pavilion 15 Core i5 Laptop',vendor:'TechZone BD',cat:'Electronics',price:'৳62,999',stock:'1 in stock',status:'published',img:'photo-1496181133206-80ce9b88a853'},
+              {id:4,name:'Summer Floral Maxi Dress',vendor:'FashionHub',cat:'Fashion',price:'৳1,999',stock:'87 in stock',status:'pending',img:'photo-1490481651871-ab68de25d43d'},
+              {id:5,name:'Vitamin C Brightening Serum',vendor:'GlowBeauty',cat:'Beauty',price:'৳2,499',stock:'56 in stock',status:'published',img:'photo-1620916566398-39f1143ab7be'},
+              {id:6,name:'LEGO Star Wars Set 1000pcs',vendor:'ToysWorld',cat:'Toys & Kids',price:'৳8,500',stock:'12 in stock',status:'pending',img:'photo-1592750475338-74b7b21085ab'},
+              {id:7,name:'Banned Supplement Product X',vendor:'FakeVendor',cat:'Health',price:'৳999',stock:'100 in stock',status:'rejected',img:'photo-1620916566398-39f1143ab7be'},
+              {id:8,name:'Adjustable Dumbbell Set 5-50kg',vendor:'SportZone',cat:'Sports',price:'৳8,500',stock:'24 in stock',status:'published',img:'photo-1517836357463-d25dfeac3438'},
+            ].map(p=>`
+            <tr data-status="${p.status}">
+              <td><input type="checkbox" class="prow-check"></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <img src="https://images.unsplash.com/${p.img}?w=60&q=80" style="width:40px;height:40px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0" alt="${p.name}">
+                  <span style="font-size:.83rem;font-weight:600">${p.name}</span>
+                </div>
+              </td>
+              <td style="font-size:.83rem">${p.vendor}</td>
+              <td style="font-size:.83rem">${p.cat}</td>
+              <td style="font-weight:700">${p.price}</td>
+              <td style="font-size:.8rem;color:var(--text-muted)">${p.stock}</td>
+              <td><span class="status-badge ${p.status==='published'?'status-delivered':p.status==='pending'?'status-pending':'status-cancelled'}">${p.status}</span></td>
+              <td>
+                <div class="d-flex gap-1">
+                  <a href="../products/detail.html" class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem" target="_blank" title="View"><i class="bi bi-eye"></i></a>
+                  ${p.status==='pending'?`<button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem;color:var(--success)" onclick="approveProduct('${p.name}')" title="Approve"><i class="bi bi-check-circle"></i></button><button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem;color:var(--cta)" onclick="rejectProduct('${p.name}')" title="Reject"><i class="bi bi-x-circle"></i></button>`:''}
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem;color:var(--cta)" onclick="removeProduct('${p.name}')" title="Delete"><i class="bi bi-trash"></i></button>
+                </div>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3 pt-3" style="border-top:1px solid var(--border-light)">
+        <span style="font-size:.82rem;color:var(--text-muted)">Showing 1–8 of 31,840 products</span>
+        <div class="pagination-ss">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button><button class="page-btn">3</button>
+          <span style="padding:0 8px;color:var(--text-muted)">...</span>
+          <button class="page-btn">3,981</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sidebar-placeholder').outerHTML=buildSidebar('admin');
+  document.getElementById('topbar-placeholder').outerHTML=buildDashTopbar('Manage Products','Catalog / All Products');
+  highlightNav();
+});
+function filterProducts(v){document.querySelectorAll('#productsTbody tr').forEach(r=>{r.style.display=(!v||r.dataset.status===v)?'':'none';});}
+function approveProduct(name){showToast('"'+name+'" approved and published! ✅','success');}
+function rejectProduct(name){showToast('"'+name+'" rejected and hidden','warning');}
+function removeProduct(name){if(confirm('Delete "'+name+'"? This cannot be undone.'))showToast('"'+name+'" permanently deleted','warning');}
+</script>
+</body>
+</html>

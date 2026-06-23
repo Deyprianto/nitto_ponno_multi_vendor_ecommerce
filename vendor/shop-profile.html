@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Profile – Vendor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .banner-preview{width:100%;height:200px;border-radius:var(--radius-lg);object-fit:cover;border:2px dashed var(--border);background:var(--bg-secondary);cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .banner-preview img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .banner-preview-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;border-radius:var(--radius-lg)}
+    .banner-preview:hover .banner-preview-overlay{opacity:1}
+    .logo-preview-wrap{position:relative;display:inline-block;cursor:pointer}
+    .logo-preview{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid var(--border-light);background:var(--bg-secondary)}
+    .logo-overlay{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+    .logo-preview-wrap:hover .logo-overlay{opacity:1}
+    .shop-profile-preview{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius-xl);padding:0;overflow:hidden}
+    .sp-banner{height:120px;background:rgba(255,255,255,.08);position:relative;display:flex;align-items:flex-end;padding:12px}
+    .sp-logo{width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.4);object-fit:cover;margin-bottom:-30px;position:absolute;bottom:-20px;left:20px}
+    .sp-info{padding:32px 20px 20px;color:#fff}
+    .char-count{font-size:.72rem;color:var(--text-muted);text-align:right;margin-top:4px}
+    .social-input-group{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .social-icon-wrap{width:38px;height:38px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+  </style>
+</head>
+<body class="dash-body">
+<div id="sidebar-placeholder"></div>
+<div class="dash-main">
+  <div id="topbar-placeholder"></div>
+  <div class="dash-content">
+    <div class="row g-4">
+      <!-- Left: Form -->
+      <div class="col-lg-8">
+
+        <!-- Banner -->
+        <div class="chart-card mb-4">
+          <h6 style="font-weight:800;margin-bottom:16px">Shop Banner</h6>
+          <div class="banner-preview" onclick="document.getElementById('bannerInput').click()">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80" id="bannerImg" alt="Banner">
+            <div class="banner-preview-overlay">
+              <div style="text-align:center;color:#fff"><i class="bi bi-camera" style="font-size:2rem;display:block;margin-bottom:8px"></i><div style="font-weight:700">Change Banner</div><div style="font-size:.75rem;opacity:.8">Recommended: 1200×300px</div></div>
+            </div>
+            <input type="file" id="bannerInput" accept="image/*" style="display:none" onchange="previewBanner(this)">
+          </div>
+        </div>
+
+        <!-- Logo & Basic Info -->
+        <div class="chart-card mb-4">
+          <h6 style="font-weight:800;margin-bottom:20px">Shop Identity</h6>
+          <div class="d-flex gap-4 align-items-start flex-wrap">
+            <div class="text-center">
+              <div class="logo-preview-wrap" onclick="document.getElementById('logoInput').click()">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&q=80" class="logo-preview" id="logoImg" alt="Logo">
+                <div class="logo-overlay"><i class="bi bi-camera" style="color:#fff;font-size:1.2rem"></i></div>
+                <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="previewLogo(this)">
+              </div>
+              <div style="font-size:.72rem;color:var(--text-muted);margin-top:8px">200×200px min</div>
+            </div>
+            <div class="flex-grow-1 row g-3">
+              <div class="col-12">
+                <label class="form-label">Shop Name *</label>
+                <input class="form-control-ss" value="TechZone BD" id="shopName" oninput="updatePreview()">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Category</label>
+                <select class="form-control-ss"><option selected>Electronics</option><option>Fashion</option><option>Home & Living</option></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input class="form-control-ss" value="01643799230">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="chart-card mb-4">
+          <h6 style="font-weight:800;margin-bottom:16px">Shop Description</h6>
+          <textarea class="form-control-ss" rows="5" id="shopDesc" oninput="updatePreview();document.getElementById('descCount').textContent=this.value.length+'/500'" maxlength="500" placeholder="Tell customers about your shop, what you sell, and why they should trust you...">TechZone BD is Bangladesh's leading electronics retailer, bringing you the latest gadgets, smartphones, laptops, cameras, and accessories at competitive prices. We partner directly with top brands to bring you genuine products with official warranties.</textarea>
+          <div class="char-count" id="descCount">214/500</div>
+        </div>
+
+        <!-- Policies -->
+        <div class="chart-card mb-4">
+          <h6 style="font-weight:800;margin-bottom:16px">Shop Policies</h6>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Return Policy</label>
+              <textarea class="form-control-ss" rows="3" placeholder="Your return policy...">7-day hassle-free return policy. Products must be unused and in original packaging. Contact us within 7 days of delivery.</textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Shipping Policy</label>
+              <textarea class="form-control-ss" rows="3">Same-day dispatch for orders placed before 2PM. Free delivery on orders above ৳999. Standard delivery 2-5 business days.</textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Warranty Policy</label>
+              <textarea class="form-control-ss" rows="3">All products come with official manufacturer warranty. Electronics: 1 year. Accessories: 6 months.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="chart-card mb-4">
+          <h6 style="font-weight:800;margin-bottom:16px">Social Links</h6>
+          <div>
+            ${[
+              {icon:'facebook',color:'#1877F2',label:'Facebook',val:'https://facebook.com/techzonebd'},
+              {icon:'instagram',color:'#E1306C',label:'Instagram',val:'https://instagram.com/techzonebd'},
+              {icon:'twitter-x',color:'#000',label:'Twitter / X',val:''},
+              {icon:'youtube',color:'#FF0000',label:'YouTube',val:'https://youtube.com/techzonebd'},
+              {icon:'whatsapp',color:'#25D366',label:'WhatsApp',val:'01643799230'},
+            ].map(s=>`
+            <div class="social-input-group">
+              <div class="social-icon-wrap" style="background:${s.color}1a"><i class="bi bi-${s.icon}" style="color:${s.color}"></i></div>
+              <input class="form-control-ss flex-grow-1" placeholder="${s.label} URL or handle" value="${s.val}">
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="d-flex gap-3">
+          <button class="btn-primary-ss" onclick="saveProfile()"><i class="bi bi-check-circle"></i> Save Changes</button>
+          <button class="btn-ghost-ss">Discard</button>
+          <a href="../store/index.html" class="btn-outline-ss" target="_blank"><i class="bi bi-eye"></i> Preview Store</a>
+        </div>
+      </div>
+
+      <!-- Right: Live Preview -->
+      <div class="col-lg-4">
+        <div style="position:sticky;top:90px">
+          <h6 style="font-weight:700;margin-bottom:12px;color:var(--text-muted)"><i class="bi bi-eye me-1"></i> Live Preview</h6>
+          <div class="shop-profile-preview">
+            <div class="sp-banner">
+              <img id="previewBannerImg" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" alt="Banner" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3">
+              <img id="previewLogoImg" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" class="sp-logo" alt="Logo" style="position:relative;z-index:1">
+            </div>
+            <div class="sp-info">
+              <div style="font-size:1.1rem;font-weight:800;color:#fff" id="previewShopName">TechZone BD</div>
+              <div style="font-size:.75rem;color:rgba(255,255,255,.75);margin:4px 0">Electronics · ✅ Verified</div>
+              <div style="font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.6;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden" id="previewShopDesc">TechZone BD is Bangladesh's leading electronics retailer...</div>
+              <div class="d-flex gap-2 mt-3">
+                <div style="background:rgba(255,255,255,.15);border-radius:var(--radius-full);padding:4px 12px;font-size:.72rem;color:#fff">★★★★★ 4.9</div>
+                <div style="background:rgba(255,255,255,.15);border-radius:var(--radius-full);padding:4px 12px;font-size:.72rem;color:#fff">12,450 followers</div>
+              </div>
+            </div>
+          </div>
+          <div class="ss-card p-3 mt-3">
+            <div style="font-size:.8rem;font-weight:700;margin-bottom:12px;color:var(--text-muted)">Store Stats</div>
+            ${[['Products','1,240'],['Customers','15K+'],['Rating','4.9 ★'],['Since','Jan 2023']].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.82rem;border-bottom:1px solid var(--border-light)"><span style="color:var(--text-muted)">${l}</span><span style="font-weight:700">${v}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sidebar-placeholder').outerHTML=buildSidebar('vendor');
+  document.getElementById('topbar-placeholder').outerHTML=buildDashTopbar('Shop Profile','Store / Customize Profile');
+  highlightNav();
+});
+function updatePreview(){
+  const name=document.getElementById('shopName').value;
+  const desc=document.getElementById('shopDesc').value;
+  document.getElementById('previewShopName').textContent=name||'Shop Name';
+  document.getElementById('previewShopDesc').textContent=desc||'Shop description...';
+}
+function previewBanner(input){if(input.files&&input.files[0]){const r=new FileReader();r.onload=e=>{document.getElementById('bannerImg').src=e.target.result;document.getElementById('previewBannerImg').src=e.target.result;};r.readAsDataURL(input.files[0]);}}
+function previewLogo(input){if(input.files&&input.files[0]){const r=new FileReader();r.onload=e=>{document.getElementById('logoImg').src=e.target.result;document.getElementById('previewLogoImg').src=e.target.result;};r.readAsDataURL(input.files[0]);}}
+function saveProfile(){showToast('Shop profile saved successfully! 🎉','success');}
+</script>
+</body>
+</html>

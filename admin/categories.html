@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Categories – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dash-body">
+<div id="sidebar-placeholder"></div>
+<div class="dash-main">
+  <div id="topbar-placeholder"></div>
+  <div class="dash-content">
+    <div class="row g-4">
+
+      <!-- Left: Category List -->
+      <div class="col-lg-8">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+          <div class="input-icon-wrap"><i class="bi bi-search input-icon"></i><input class="form-control-ss" type="text" placeholder="Search categories..."></div>
+          <button class="btn-primary-ss" onclick="document.getElementById('catFormTitle').textContent='Add New Category';document.getElementById('catForm').reset()"><i class="bi bi-plus-circle"></i> Add Category</button>
+        </div>
+        <div class="chart-card">
+          <div class="table-responsive">
+            <table class="ss-table">
+              <thead><tr><th>Category</th><th>Slug</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${[
+                  {id:1,name:'Electronics',icon:'📱',slug:'electronics',prods:4521,sub:8,status:'active'},
+                  {id:2,name:'Fashion',icon:'👗',slug:'fashion',prods:8234,sub:12,status:'active'},
+                  {id:3,name:'Home & Living',icon:'🏠',slug:'home-living',prods:3109,sub:7,status:'active'},
+                  {id:4,name:'Beauty',icon:'💄',slug:'beauty',prods:2876,sub:6,status:'active'},
+                  {id:5,name:'Sports',icon:'⚽',slug:'sports',prods:1654,sub:5,status:'active'},
+                  {id:6,name:'Books',icon:'📚',slug:'books',prods:5432,sub:3,status:'active'},
+                  {id:7,name:'Toys & Kids',icon:'🧸',slug:'toys-kids',prods:987,sub:4,status:'active'},
+                  {id:8,name:'Food & Grocery',icon:'🛒',slug:'food-grocery',prods:2341,sub:9,status:'active'},
+                  {id:9,name:'Automotive',icon:'🚗',slug:'automotive',prods:892,sub:6,status:'active'},
+                  {id:10,name:'Health',icon:'💊',slug:'health',prods:1123,sub:4,status:'active'},
+                ].map(c=>`
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span style="font-size:1.3rem">${c.icon}</span>
+                      <div>
+                        <div style="font-size:.88rem;font-weight:700">${c.name}</div>
+                        <div style="font-size:.72rem;color:var(--text-muted)">${c.sub} sub-categories</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><code style="font-size:.78rem;background:var(--bg-secondary);padding:3px 8px;border-radius:4px">${c.slug}</code></td>
+                  <td style="font-weight:700;text-align:center">${c.prods.toLocaleString()}</td>
+                  <td><span class="status-badge status-delivered">Active</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem" title="Edit" onclick="editCategory('${c.name}','${c.slug}','${c.icon}')"><i class="bi bi-pencil"></i></button>
+                      <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.8rem;color:var(--cta)" title="Delete" onclick="deleteCategory('${c.name}',${c.prods})"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Add/Edit Form -->
+      <div class="col-lg-4">
+        <div class="chart-card">
+          <h6 id="catFormTitle" style="font-weight:800;margin-bottom:20px">Add New Category</h6>
+          <form id="catForm" onsubmit="saveCategory(event)">
+            <div class="mb-3">
+              <label class="form-label">Category Name (EN) *</label>
+              <input class="form-control-ss" type="text" placeholder="e.g. Electronics" required id="catNameEn">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Category Name (BN)</label>
+              <input class="form-control-ss" type="text" placeholder="e.g. ইলেকট্রনিক্স" id="catNameBn">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Slug (URL-friendly)</label>
+              <input class="form-control-ss" type="text" placeholder="auto-generated" id="catSlug">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Icon / Emoji</label>
+              <input class="form-control-ss" type="text" placeholder="📱" id="catIcon" maxlength="4">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Parent Category (optional)</label>
+              <select class="form-control-ss">
+                <option value="">— None (Top-level) —</option>
+                <option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control-ss" rows="3" placeholder="Brief category description..."></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Category Image</label>
+              <div style="border:2px dashed var(--border);border-radius:var(--radius-md);padding:20px;text-align:center;cursor:pointer;position:relative;transition:all .25s" onmouseenter="this.style.borderColor='var(--primary)'" onmouseleave="this.style.borderColor='var(--border)'">
+                <input type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%">
+                <i class="bi bi-image" style="font-size:1.5rem;color:var(--primary);display:block;margin-bottom:6px"></i>
+                <div style="font-size:.78rem;color:var(--text-muted)">Click to upload (JPG/PNG, 400×400px)</div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.85rem">
+                <input type="checkbox" checked style="accent-color:var(--primary)"> Active (visible to customers)
+              </label>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn-primary-ss flex-grow-1 justify-content-center"><i class="bi bi-check-circle"></i> Save Category</button>
+              <button type="reset" class="btn-ghost-ss" onclick="document.getElementById('catFormTitle').textContent='Add New Category'">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sidebar-placeholder').outerHTML=buildSidebar('admin');
+  document.getElementById('topbar-placeholder').outerHTML=buildDashTopbar('Manage Categories','Catalog / Categories');
+  highlightNav();
+  document.getElementById('catNameEn').addEventListener('input',function(){document.getElementById('catSlug').value=this.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');});
+});
+function editCategory(name,slug,icon){document.getElementById('catFormTitle').textContent='Edit: '+name;document.getElementById('catNameEn').value=name;document.getElementById('catSlug').value=slug;document.getElementById('catIcon').value=icon;document.getElementById('catForm').scrollIntoView({behavior:'smooth'});}
+function deleteCategory(name,prods){if(prods>0){showToast('Cannot delete – '+prods+' products in this category!','error');}else if(confirm('Delete '+name+'?')){showToast(name+' deleted','warning');}}
+function saveCategory(e){e.preventDefault();const name=document.getElementById('catNameEn').value;showToast('Category "'+name+'" saved successfully!','success');}
+</script>
+</body>
+</html>

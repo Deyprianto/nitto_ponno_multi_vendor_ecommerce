@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist – Nitto Ponno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<main class="container py-4">
+  <div class="breadcrumb-ss"><a href="../index.html">Home</a><span class="breadcrumb-sep">/</span><span>Wishlist</span></div>
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+    <h1 style="font-size:1.6rem;font-weight:800;margin:0">My Wishlist <span style="font-size:1rem;color:var(--text-muted);font-weight:400">(8 items)</span></h1>
+    <button class="btn-outline-ss" onclick="addAllToCart()"><i class="bi bi-bag-plus"></i> Add All to Cart</button>
+  </div>
+  <div class="row g-3" id="wishlistGrid">
+    ${[
+      {id:'w1',name:'Sony WH-1000XM5 Headphones',price:8999,orig:16500,disc:45,img:'photo-1505740420928-5e560c06d30e',vendor:'TechZone BD'},
+      {id:'w2',name:'Samsung Galaxy A55 5G 256GB',price:34999,orig:49999,disc:30,img:'photo-1592750475338-74b7b21085ab',vendor:'GadgetWorld'},
+      {id:'w3',name:'Nike Air Max 270 Running Shoes',price:7499,orig:11500,disc:35,img:'photo-1542291026-7eec264c27ff',vendor:'FashionHub'},
+      {id:'w4',name:'Apple Watch Series 9 GPS',price:42000,orig:70000,disc:40,img:'photo-1523275335684-37898b6baf30',vendor:'GadgetWorld'},
+      {id:'w5',name:'Vitamin C Brightening Serum Set',price:2499,orig:3500,disc:29,img:'photo-1620916566398-39f1143ab7be',vendor:'GlowBeauty'},
+      {id:'w6',name:'Canon EOS M50 Mark II Camera',price:74999,orig:89999,disc:17,img:'photo-1516035069371-29a1b244cc32',vendor:'TechZone BD'},
+      {id:'w7',name:'Modern L-Shape Premium Sofa',price:45000,orig:65000,disc:31,img:'photo-1555041469-a586c61ea9bc',vendor:'HomeDecor+'},
+      {id:'w8',name:'Premium Leather Backpack 15.6"',price:5999,orig:7099,disc:15,img:'photo-1548036328-c9fa89d128fa',vendor:'LeatherCraft'},
+    ].map(p=>`
+    <div class="col-6 col-md-4 col-lg-3" id="wish-${p.id}">
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/${p.img}?w=400&q=80" alt="${p.name}" loading="lazy">
+          <div class="product-card-badges"><span class="badge-discount">-${p.disc}%</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" style="color:var(--cta)" title="Remove from wishlist" onclick="removeWish('${p.id}','${p.name}')"><i class="bi bi-heart-fill"></i></button>
+            <button class="product-action-btn" onclick="window.location.href='../products/detail.html'"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> ${p.vendor}</div>
+          <div class="product-card-title">${p.name}</div>
+          <div class="product-card-price">
+            <span class="price-current">৳${p.price.toLocaleString()}</span>
+            <span class="price-original">৳${p.orig.toLocaleString()}</span>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="${p.id}" data-product-name="${p.name}" data-product-price="${p.price}" data-product-image="https://images.unsplash.com/${p.img}?w=400&q=80" data-product-vendor="${p.vendor}">
+            <i class="bi bi-bag-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+
+  <!-- Empty state (hidden) -->
+  <div id="emptyWishlist" style="display:none;text-align:center;padding:80px 20px">
+    <div style="font-size:4rem;margin-bottom:16px">💔</div>
+    <h3 style="font-weight:800;margin-bottom:8px">Your wishlist is empty</h3>
+    <p style="color:var(--text-muted);margin-bottom:24px">Save items you love to your wishlist and come back later!</p>
+    <a href="../products/index.html" class="btn-primary-ss">Browse Products</a>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);});
+function removeWish(id,name){const el=document.getElementById('wish-'+id);el.style.opacity='0';el.style.transform='scale(0.8)';el.style.transition='all .3s';setTimeout(()=>{el.remove();showToast(name+' removed from wishlist','warning');if(!document.querySelectorAll('[id^="wish-"]').length){document.getElementById('wishlistGrid').style.display='none';document.getElementById('emptyWishlist').style.display='block';}},300);}
+function addAllToCart(){document.querySelectorAll('[data-add-cart]').forEach(b=>b.click());showToast('All items added to cart! 🛒','success');}
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile – Nitto Ponno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .profile-sidenav{background:var(--card);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;position:sticky;top:90px}
+    .profile-avatar-box{background:linear-gradient(135deg,var(--primary),var(--accent));padding:28px;text-align:center}
+    .profile-avatar{width:90px;height:90px;border-radius:50%;border:4px solid rgba(255,255,255,.4);object-fit:cover;margin-bottom:12px}
+    .profile-name{color:#fff;font-weight:800;font-size:1rem;margin-bottom:2px}
+    .profile-email{color:rgba(255,255,255,.75);font-size:.75rem}
+    .profile-nav-item{display:flex;align-items:center;gap:12px;padding:13px 20px;font-size:.88rem;font-weight:600;color:var(--text-secondary);cursor:pointer;transition:all .25s;border-left:3px solid transparent}
+    .profile-nav-item:hover{background:var(--primary-alpha);color:var(--primary)}
+    .profile-nav-item.active{background:var(--primary-alpha);color:var(--primary);border-left-color:var(--primary)}
+    .profile-nav-item i{font-size:1rem;width:20px;text-align:center}
+    .tab-content-panel{display:none}.tab-content-panel.active{display:block}
+    .addr-card{background:var(--bg-secondary);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:16px;position:relative}
+    .addr-card.default-addr{border-color:var(--primary)}
+    .avatar-upload{position:relative;display:inline-block;cursor:pointer}
+    .avatar-upload-overlay{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+    .avatar-upload:hover .avatar-upload-overlay{opacity:1}
+    .session-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--bg-secondary);border-radius:var(--radius-md);margin-bottom:10px}
+    .toggle-ss{position:relative;width:44px;height:24px;cursor:pointer}
+    .toggle-ss input{opacity:0;width:0;height:0}
+    .toggle-track{position:absolute;inset:0;background:var(--border);border-radius:99px;transition:.3s}
+    .toggle-thumb{position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .toggle-ss input:checked ~ .toggle-track{background:var(--primary)}
+    .toggle-ss input:checked ~ .toggle-thumb{transform:translateX(20px)}
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<main class="container py-4">
+  <div class="breadcrumb-ss"><a href="../index.html">Home</a><span class="breadcrumb-sep">/</span><span>My Profile</span></div>
+  <div class="row g-4">
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      <div class="profile-sidenav">
+        <div class="profile-avatar-box">
+          <div class="avatar-upload">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=180&q=80" class="profile-avatar" alt="User" id="profileAvatarImg">
+            <div class="avatar-upload-overlay"><i class="bi bi-camera" style="color:#fff;font-size:1.3rem"></i></div>
+            <input type="file" accept="image/*" style="display:none" id="avatarInput" onchange="previewAvatar(this)">
+          </div>
+          <div class="profile-name">Rahim Uddin</div>
+          <div class="profile-email">rahim@email.com</div>
+          <div style="display:inline-block;background:rgba(255,255,255,.2);border-radius:var(--radius-full);padding:3px 12px;font-size:.72rem;color:#fff;margin-top:8px">⭐ Premium Member</div>
+        </div>
+        <div class="p-2">
+          <div class="profile-nav-item active" onclick="switchTab('personal',this)"><i class="bi bi-person"></i> Personal Info</div>
+          <div class="profile-nav-item" onclick="switchTab('addresses',this)"><i class="bi bi-geo-alt"></i> Addresses</div>
+          <div class="profile-nav-item" onclick="switchTab('security',this)"><i class="bi bi-shield-lock"></i> Security</div>
+          <div class="profile-nav-item" onclick="window.location.href='./orders.html'"><i class="bi bi-bag-check"></i> My Orders</div>
+          <div class="profile-nav-item" onclick="window.location.href='../wishlist/index.html'"><i class="bi bi-heart"></i> Wishlist</div>
+          <div class="profile-nav-item" onclick="switchTab('notifications',this)"><i class="bi bi-bell"></i> Notifications</div>
+          <div style="border-top:1px solid var(--border-light);margin:8px 0"></div>
+          <div class="profile-nav-item" onclick="showToast('Logged out successfully','success');setTimeout(()=>window.location.href='../auth/login.html',1000)" style="color:var(--cta)"><i class="bi bi-box-arrow-right"></i> Logout</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-9">
+
+      <!-- Personal Info Tab -->
+      <div class="tab-content-panel active" id="tab-personal">
+        <div class="ss-card p-4">
+          <h5 style="font-weight:800;margin-bottom:20px">Personal Information</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">First Name</label>
+              <div class="input-icon-wrap"><i class="bi bi-person input-icon"></i><input class="form-control-ss" value="Rahim"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Last Name</label>
+              <div class="input-icon-wrap"><i class="bi bi-person input-icon"></i><input class="form-control-ss" value="Uddin"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email Address</label>
+              <div class="input-icon-wrap"><i class="bi bi-envelope input-icon"></i><input class="form-control-ss" value="rahim@email.com" type="email"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone Number</label>
+              <div class="input-icon-wrap"><i class="bi bi-telephone input-icon"></i><input class="form-control-ss" value="+880 1712-345678" type="tel"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Gender</label>
+              <select class="form-control-ss">
+                <option selected>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date of Birth</label>
+              <input class="form-control-ss" type="date" value="1995-06-15">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Bio / About Me</label>
+              <textarea class="form-control-ss" rows="3" placeholder="Tell us a little about yourself...">Passionate about tech and fashion. Love finding great deals on Nitto Ponno!</textarea>
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-3">
+            <button class="btn-primary-ss" onclick="showToast('Profile updated successfully!','success')"><i class="bi bi-check-circle"></i> Save Changes</button>
+            <button class="btn-ghost-ss">Cancel</button>
+          </div>
+        </div>
+        <!-- Stats row -->
+        <div class="row g-3 mt-2">
+          <div class="col-6 col-md-3"><div class="stat-card primary"><div class="stat-icon"><i class="bi bi-bag-check"></i></div><div class="stat-value">24</div><div class="stat-label">Total Orders</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card accent"><div class="stat-icon"><i class="bi bi-heart"></i></div><div class="stat-value">8</div><div class="stat-label">Wishlist Items</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card cta"><div class="stat-icon"><i class="bi bi-star"></i></div><div class="stat-value">12</div><div class="stat-label">Reviews Given</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card warning"><div class="stat-icon"><i class="bi bi-cash-coin"></i></div><div class="stat-value">৳1.2L</div><div class="stat-label">Total Spent</div></div></div>
+        </div>
+      </div>
+
+      <!-- Addresses Tab -->
+      <div class="tab-content-panel" id="tab-addresses">
+        <div class="ss-card p-4">
+          <div class="d-flex align-items-center justify-content-between mb-4">
+            <h5 style="font-weight:800;margin:0">Saved Addresses</h5>
+            <button class="btn-accent-ss" onclick="document.getElementById('addAddrForm').style.display='block'"><i class="bi bi-plus"></i> Add Address</button>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="addr-card default-addr">
+                <div style="position:absolute;top:10px;right:10px;display:flex;gap:6px">
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.75rem" title="Edit"><i class="bi bi-pencil"></i></button>
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.75rem;color:var(--cta)" title="Delete"><i class="bi bi-trash"></i></button>
+                </div>
+                <div style="font-size:.7rem;color:var(--primary);font-weight:700;background:var(--primary-alpha);border-radius:var(--radius-full);padding:2px 10px;display:inline-block;margin-bottom:10px">✅ Default</div>
+                <div style="font-weight:700;margin-bottom:4px">Home</div>
+                <div style="font-size:.84rem;color:var(--text-secondary);line-height:1.7">House 12, Road 5, Dhanmondi<br>Dhaka – 1205, Bangladesh<br>+880 1712-345678</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="addr-card">
+                <div style="position:absolute;top:10px;right:10px;display:flex;gap:6px">
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.75rem"><i class="bi bi-pencil"></i></button>
+                  <button class="nav-icon-btn" style="width:28px;height:28px;font-size:.75rem;color:var(--cta)"><i class="bi bi-trash"></i></button>
+                </div>
+                <div style="font-weight:700;margin-bottom:4px">Office</div>
+                <div style="font-size:.84rem;color:var(--text-secondary);line-height:1.7">Floor 7, Tech Tower, Motijheel C/A<br>Dhaka – 1000, Bangladesh<br>+880 1712-345678</div>
+                <button class="btn-ghost-ss mt-3" style="font-size:.75rem;padding:4px 12px" onclick="showToast('Set as default address','success')">Set as Default</button>
+              </div>
+            </div>
+          </div>
+          <!-- Add Address Form -->
+          <div id="addAddrForm" style="display:none;margin-top:20px;padding:20px;background:var(--bg-secondary);border-radius:var(--radius-md)">
+            <h6 style="font-weight:700;margin-bottom:16px">Add New Address</h6>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Label</label><input class="form-control-ss" placeholder="Home / Office / Other"></div>
+              <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control-ss" type="tel" placeholder="+880 1XXX-XXXXXX"></div>
+              <div class="col-12"><label class="form-label">Address</label><textarea class="form-control-ss" rows="2" placeholder="Full address"></textarea></div>
+              <div class="col-md-4"><label class="form-label">City</label><input class="form-control-ss" placeholder="City"></div>
+              <div class="col-md-4"><label class="form-label">Division</label><select class="form-control-ss"><option>Dhaka</option><option>Chittagong</option><option>Rajshahi</option></select></div>
+              <div class="col-md-4"><label class="form-label">Postal Code</label><input class="form-control-ss" placeholder="1200"></div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button class="btn-primary-ss" onclick="showToast('Address saved!','success');document.getElementById('addAddrForm').style.display='none'">Save Address</button>
+              <button class="btn-ghost-ss" onclick="document.getElementById('addAddrForm').style.display='none'">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Tab -->
+      <div class="tab-content-panel" id="tab-security">
+        <div class="ss-card p-4 mb-4">
+          <h5 style="font-weight:800;margin-bottom:20px">Change Password</h5>
+          <div class="row g-3" style="max-width:480px">
+            <div class="col-12"><label class="form-label">Current Password</label><div class="input-icon-wrap"><i class="bi bi-lock input-icon"></i><input class="form-control-ss" type="password" placeholder="Current password"></div></div>
+            <div class="col-12"><label class="form-label">New Password</label><div class="input-icon-wrap"><i class="bi bi-lock-fill input-icon"></i><input class="form-control-ss" type="password" placeholder="Min 8 characters"></div></div>
+            <div class="col-12"><label class="form-label">Confirm New Password</label><div class="input-icon-wrap"><i class="bi bi-lock-fill input-icon"></i><input class="form-control-ss" type="password" placeholder="Repeat new password"></div></div>
+          </div>
+          <button class="btn-primary-ss mt-4" onclick="showToast('Password changed successfully!','success')"><i class="bi bi-check-circle"></i> Update Password</button>
+        </div>
+        <div class="ss-card p-4 mb-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <h6 style="font-weight:700;margin-bottom:4px">Two-Factor Authentication</h6>
+              <div style="font-size:.82rem;color:var(--text-muted)">Add an extra layer of security to your account</div>
+            </div>
+            <label class="toggle-ss"><input type="checkbox" onchange="showToast(this.checked?'2FA enabled':'2FA disabled',this.checked?'success':'warning')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+          </div>
+        </div>
+        <div class="ss-card p-4">
+          <h6 style="font-weight:700;margin-bottom:16px">Active Sessions</h6>
+          ${[
+            {device:'Chrome on Windows 11',loc:'Dhaka, Bangladesh',time:'Current session',current:true},
+            {device:'Safari on iPhone 15',loc:'Dhaka, Bangladesh',time:'2 hours ago',current:false},
+            {device:'Firefox on Android',loc:'Chittagong, Bangladesh',time:'Yesterday 8:30 PM',current:false},
+          ].map(s=>`
+          <div class="session-item">
+            <div style="font-size:1.6rem">${s.device.includes('iPhone')||s.device.includes('Android')?'📱':'💻'}</div>
+            <div class="flex-grow-1">
+              <div style="font-size:.86rem;font-weight:600">${s.device}</div>
+              <div style="font-size:.75rem;color:var(--text-muted)">${s.loc} · ${s.time}</div>
+            </div>
+            ${s.current?'<span style="font-size:.72rem;background:rgba(34,197,94,.15);color:var(--success);border-radius:99px;padding:3px 10px;font-weight:700">Current</span>':'<button class="btn-ghost-ss" style="font-size:.75rem;padding:4px 12px;color:var(--cta)" onclick="showToast(\'Session terminated\',\'warning\')">Revoke</button>'}
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- Notifications Tab -->
+      <div class="tab-content-panel" id="tab-notifications">
+        <div class="ss-card p-4">
+          <h5 style="font-weight:800;margin-bottom:20px">Notification Preferences</h5>
+          ${[
+            {title:'Order Updates',sub:'Get notified about your order status changes'},
+            {title:'Promotions & Offers',sub:'Flash sales, coupons, and exclusive deals'},
+            {title:'New Arrivals',sub:'Products from your favorite categories'},
+            {title:'Price Drop Alerts',sub:'When wishlist items go on sale'},
+            {title:'Review Reminders',sub:'Remind me to review delivered products'},
+            {title:'Newsletter',sub:'Weekly curated deals and content'},
+          ].map((n,i)=>`
+          <div class="d-flex align-items-center justify-content-between py-3" style="border-bottom:1px solid var(--border-light)">
+            <div><div style="font-size:.9rem;font-weight:700">${n.title}</div><div style="font-size:.78rem;color:var(--text-muted)">${n.sub}</div></div>
+            <label class="toggle-ss"><input type="checkbox" ${i<4?'checked':''} onchange="showToast(this.checked?'${n.title} enabled':'${n.title} disabled',this.checked?'success':'warning')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+          </div>`).join('')}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);document.querySelector('.avatar-upload').onclick=()=>document.getElementById('avatarInput').click();});
+function switchTab(id,el){document.querySelectorAll('.tab-content-panel').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');document.querySelectorAll('.profile-nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');}
+function previewAvatar(input){if(input.files&&input.files[0]){const r=new FileReader();r.onload=e=>document.getElementById('profileAvatarImg').src=e.target.result;r.readAsDataURL(input.files[0]);}}
+</script>
+</body>
+</html>

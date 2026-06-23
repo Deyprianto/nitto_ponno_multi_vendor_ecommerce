@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed – Nitto Ponno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body{min-height:100vh;background:var(--bg)}
+    .success-wrapper{max-width:680px;margin:60px auto;padding:0 16px}
+    .checkmark-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 20px 60px rgba(34,197,94,.35);animation:popIn .6s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+    .conf-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:fall linear forwards}
+    @keyframes fall{0%{transform:translateY(-100px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+    .order-info-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-light);font-size:.88rem}
+    .order-info-row:last-child{border-bottom:none}
+    .order-num-badge{background:var(--primary-alpha);color:var(--primary);border:1px dashed var(--primary);border-radius:var(--radius-md);padding:10px 20px;font-size:1.1rem;font-weight:800;letter-spacing:1px;text-align:center;margin-bottom:20px;cursor:pointer;transition:all .25s}
+    .order-num-badge:hover{background:var(--primary);color:#fff}
+  </style>
+</head>
+<body>
+<!-- Confetti -->
+<div class="confetti" id="confetti"></div>
+
+<div id="navbar-placeholder"></div>
+
+<main class="container py-4">
+  <div class="success-wrapper">
+    <div class="ss-card p-4 p-md-5 text-center">
+      <!-- Animated Checkmark -->
+      <div class="checkmark-circle">
+        <i class="bi bi-check-lg" style="font-size:3rem;color:#fff;font-weight:900"></i>
+      </div>
+
+      <h1 style="font-size:1.9rem;font-weight:800;margin-bottom:8px;color:var(--success)">Order Placed Successfully! 🎉</h1>
+      <p style="color:var(--text-muted);margin-bottom:24px">Thank you, <strong>Rahim Uddin</strong>! Your order has been confirmed and is being processed.</p>
+
+      <!-- Order Number -->
+      <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:6px">Your Order Number (click to copy)</p>
+      <div class="order-num-badge" onclick="copyOrderNum()" title="Click to copy">
+        #SS-2026-48291 <i class="bi bi-clipboard ms-2"></i>
+      </div>
+
+      <!-- Timeline -->
+      <div class="d-flex justify-content-center mb-4 flex-wrap gap-1">
+        <div style="text-align:center;padding:12px 16px;background:var(--success);color:#fff;border-radius:var(--radius-md);flex:1;min-width:100px">
+          <div style="font-size:1.2rem">✅</div><div style="font-size:.7rem;margin-top:4px;font-weight:600">Order Placed</div>
+        </div>
+        <div style="display:flex;align-items:center;padding:0 6px;color:var(--text-light)"><i class="bi bi-chevron-right"></i></div>
+        <div style="text-align:center;padding:12px 16px;background:var(--bg-secondary);border:2px solid var(--border);border-radius:var(--radius-md);flex:1;min-width:100px">
+          <div style="font-size:1.2rem">⚙️</div><div style="font-size:.7rem;margin-top:4px;font-weight:600;color:var(--text-muted)">Processing</div>
+        </div>
+        <div style="display:flex;align-items:center;padding:0 6px;color:var(--text-light)"><i class="bi bi-chevron-right"></i></div>
+        <div style="text-align:center;padding:12px 16px;background:var(--bg-secondary);border:2px solid var(--border);border-radius:var(--radius-md);flex:1;min-width:100px">
+          <div style="font-size:1.2rem">🚚</div><div style="font-size:.7rem;margin-top:4px;font-weight:600;color:var(--text-muted)">Shipped</div>
+        </div>
+        <div style="display:flex;align-items:center;padding:0 6px;color:var(--text-light)"><i class="bi bi-chevron-right"></i></div>
+        <div style="text-align:center;padding:12px 16px;background:var(--bg-secondary);border:2px solid var(--border);border-radius:var(--radius-md);flex:1;min-width:100px">
+          <div style="font-size:1.2rem">🏠</div><div style="font-size:.7rem;margin-top:4px;font-weight:600;color:var(--text-muted)">Delivered</div>
+        </div>
+      </div>
+
+      <!-- Order Details -->
+      <div style="background:var(--bg-secondary);border-radius:var(--radius-lg);padding:20px;text-align:left;margin-bottom:24px">
+        <div class="order-info-row"><span style="color:var(--text-muted)">Order Number</span><span style="font-weight:700">#SS-2026-48291</span></div>
+        <div class="order-info-row"><span style="color:var(--text-muted)">Order Date</span><span>June 20, 2026 – 10:43 PM</span></div>
+        <div class="order-info-row"><span style="color:var(--text-muted)">Payment Method</span><span>bKash 📱</span></div>
+        <div class="order-info-row"><span style="color:var(--text-muted)">Payment Status</span><span class="status-badge status-delivered"><i class="bi bi-check-circle me-1"></i>Paid</span></div>
+        <div class="order-info-row"><span style="color:var(--text-muted)">Total Amount</span><span style="font-size:1.1rem;font-weight:800;color:var(--primary)">৳64,570</span></div>
+        <div class="order-info-row"><span style="color:var(--text-muted)">Delivery Address</span><span style="text-align:right">House 12, Road 5, Dhanmondi, Dhaka</span></div>
+        <div class="order-info-row"><span style="color:var(--text-muted)">Estimated Delivery</span><span style="color:var(--success);font-weight:700"><i class="bi bi-calendar-check me-1"></i>June 23–25, 2026</span></div>
+      </div>
+
+      <!-- Items summary -->
+      <div style="text-align:left;margin-bottom:24px">
+        <div style="font-weight:700;margin-bottom:12px">Items Ordered (4)</div>
+        ${[
+          {name:'Sony WH-1000XM5 Headphones',price:'৳8,999',img:'photo-1505740420928-5e560c06d30e'},
+          {name:'Samsung Galaxy A55 5G',price:'৳34,999',img:'photo-1592750475338-74b7b21085ab'},
+          {name:'Nike Air Max 270 × 2',price:'৳14,998',img:'photo-1542291026-7eec264c27ff'},
+          {name:'Vitamin C Serum Set',price:'৳2,499',img:'photo-1620916566398-39f1143ab7be'},
+        ].map(i=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)"><img src="https://images.unsplash.com/${i.img}?w=60&q=80" style="width:48px;height:48px;border-radius:var(--radius-sm);object-fit:cover" alt="${i.name}"><div style="flex:1;font-size:.85rem;font-weight:600">${i.name}</div><div style="font-weight:700;color:var(--primary)">${i.price}</div></div>`).join('')}
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="../customer/track-order.html" class="btn-primary-ss"><i class="bi bi-geo-alt"></i> Track My Order</a>
+        <a href="../index.html" class="btn-outline-ss"><i class="bi bi-house"></i> Continue Shopping</a>
+        <button class="btn-ghost-ss" onclick="window.print()"><i class="bi bi-printer"></i> Print Invoice</button>
+      </div>
+
+      <p style="margin-top:20px;font-size:.8rem;color:var(--text-muted)">A confirmation email has been sent to <strong>rahim@email.com</strong></p>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);launchConfetti();});
+function copyOrderNum(){navigator.clipboard?.writeText('#SS-2026-48291');showToast('Order number copied!','success');}
+function launchConfetti(){const c=document.getElementById('confetti');const colors=['#6C3CE1','#00C9A7','#FF6B6B','#FFE066','#00BFFF'];for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf-piece';d.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1.5}s`;c.appendChild(d);}setTimeout(()=>c.remove(),5000);}
+</script>
+</body>
+</html>

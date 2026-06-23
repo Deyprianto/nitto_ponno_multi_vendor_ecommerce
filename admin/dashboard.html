@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – Nitto Ponno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dash-body">
+<div id="sidebar-placeholder"></div>
+<div class="dash-main">
+  <div id="topbar-placeholder"></div>
+  <div class="dash-content">
+
+    <!-- Greeting -->
+    <div class="mb-4 p-4" style="background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius-xl);color:#fff;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-30px;top:-30px;width:180px;height:180px;background:rgba(255,255,255,.07);border-radius:50%"></div>
+      <div style="position:absolute;right:60px;bottom:-50px;width:120px;height:120px;background:rgba(255,255,255,.05);border-radius:50%"></div>
+      <div style="position:relative;z-index:1">
+        <h2 style="font-weight:800;margin-bottom:4px">Welcome back, Admin! 👋</h2>
+        <p style="color:rgba(255,255,255,.8);margin:0;font-size:.9rem">Here's what's happening on Nitto Ponno today — <strong id="todayDate"></strong></p>
+      </div>
+    </div>
+
+    <!-- KPI Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3"><div class="stat-card primary"><div class="stat-icon"><i class="bi bi-currency-exchange"></i></div><div class="stat-value">৳48.2L</div><div class="stat-label">Total Revenue</div><div class="stat-change positive"><i class="bi bi-arrow-up"></i> +24.5% this month</div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card accent"><div class="stat-icon"><i class="bi bi-bag"></i></div><div class="stat-value">12,847</div><div class="stat-label">Total Orders</div><div class="stat-change positive"><i class="bi bi-arrow-up"></i> +18.2% this month</div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card warning"><div class="stat-icon"><i class="bi bi-people"></i></div><div class="stat-value">28,641</div><div class="stat-label">Registered Users</div><div class="stat-change positive"><i class="bi bi-arrow-up"></i> +9.8% this month</div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card cta"><div class="stat-icon"><i class="bi bi-shop"></i></div><div class="stat-value">542</div><div class="stat-label">Active Vendors</div><div class="stat-change positive"><i class="bi bi-arrow-up"></i> +6.1% this month</div></div></div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-8">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h6 class="chart-title">Platform Revenue</h6>
+            <select class="sort-select" style="width:auto"><option>2026</option><option>2025</option></select>
+          </div>
+          <canvas id="revenueChart" height="100"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="chart-card">
+          <div class="chart-card-header"><h6 class="chart-title">User Breakdown</h6></div>
+          <canvas id="usersChart" height="200"></canvas>
+          <div class="mt-3 d-grid gap-1" style="font-size:.78rem">
+            ${[['Customers','#6C3CE1',82],['Vendors','#00C9A7',15],['Admins','#FF6B6B',3]].map(([l,c,v])=>`<div class="d-flex align-items-center gap-2"><div style="width:10px;height:10px;border-radius:50%;background:${c};flex-shrink:0"></div><span style="flex:1;color:var(--text-secondary)">${l}</span><span style="font-weight:700">${v}%</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions + Recent Activity -->
+    <div class="row g-4 mb-4">
+      <!-- Quick Actions -->
+      <div class="col-lg-4">
+        <div class="chart-card">
+          <h6 class="chart-title mb-3">Quick Actions</h6>
+          <div class="d-grid gap-2">
+            <a href="./vendors.html" class="btn-primary-ss justify-content-start gap-3" style="padding:12px 16px"><i class="bi bi-shop" style="font-size:1.1rem"></i><div><div style="font-weight:700;font-size:.88rem">Approve Vendors</div><div style="font-size:.72rem;opacity:.8">3 pending approvals</div></div><span style="margin-left:auto;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 10px;font-size:.75rem;font-weight:700">3</span></a>
+            <a href="./orders.html" class="btn-outline-ss justify-content-start gap-3" style="padding:12px 16px"><i class="bi bi-exclamation-triangle text-warning" style="font-size:1.1rem"></i><div><div style="font-weight:700;font-size:.88rem">Disputed Orders</div><div style="font-size:.72rem;color:var(--text-muted)">5 need attention</div></div><span class="dash-badge ms-auto">5</span></a>
+            <a href="./products.html" class="btn-outline-ss justify-content-start gap-3" style="padding:12px 16px"><i class="bi bi-box-seam" style="font-size:1.1rem"></i><div><div style="font-weight:700;font-size:.88rem">Review Products</div><div style="font-size:.72rem;color:var(--text-muted)">12 awaiting review</div></div><span class="dash-badge ms-auto">12</span></a>
+            <a href="./users.html" class="btn-outline-ss justify-content-start gap-3" style="padding:12px 16px"><i class="bi bi-people" style="font-size:1.1rem"></i><div><div style="font-weight:700;font-size:.88rem">Manage Users</div><div style="font-size:.72rem;color:var(--text-muted)">28,641 registered</div></div></a>
+            <a href="./reports.html" class="btn-outline-ss justify-content-start gap-3" style="padding:12px 16px"><i class="bi bi-bar-chart" style="font-size:1.1rem"></i><div><div style="font-weight:700;font-size:.88rem">View Reports</div><div style="font-size:.72rem;color:var(--text-muted)">Full platform analytics</div></div></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="col-lg-8">
+        <div class="chart-card">
+          <div class="chart-card-header"><h6 class="chart-title">Recent Platform Orders</h6><a href="./orders.html" style="font-size:.78rem;color:var(--primary);font-weight:600">View All</a></div>
+          <div class="table-responsive">
+            <table class="ss-table">
+              <thead><tr><th>Order</th><th>Customer</th><th>Vendor</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                ${[
+                  {id:'48291',cust:'Rahim Uddin',vendor:'TechZone BD',amount:'৳64,570',status:'pending',sc:'status-pending'},
+                  {id:'47832',cust:'Tasfia Rahman',vendor:'FashionHub',amount:'৳12,499',status:'shipped',sc:'status-shipped'},
+                  {id:'46710',cust:'Karim Ahmed',vendor:'HomeDecor+',amount:'৳45,000',status:'delivered',sc:'status-delivered'},
+                  {id:'45904',cust:'Sadia Islam',vendor:'GadgetWorld',amount:'৳42,000',status:'delivered',sc:'status-delivered'},
+                  {id:'44781',cust:'Nadia Hossain',vendor:'GlowBeauty',amount:'৳2,499',status:'processing',sc:'status-processing'},
+                ].map(o=>`<tr><td style="font-weight:700;color:var(--primary)">#SS-${o.id}</td><td style="font-size:.83rem">${o.cust}</td><td style="font-size:.83rem">${o.vendor}</td><td style="font-weight:700">${o.amount}</td><td><span class="status-badge ${o.sc}">${o.status}</span></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Vendor Approvals + Top Vendors -->
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="chart-card">
+          <div class="chart-card-header"><h6 class="chart-title"><i class="bi bi-clock-history text-warning me-2"></i>Pending Vendor Approvals</h6><a href="./vendors.html" style="font-size:.78rem;color:var(--primary);font-weight:600">View All</a></div>
+          ${[
+            {name:'NovaTech Ltd.',email:'nova@tech.com',cat:'Electronics',date:'Jun 20'},
+            {name:'StyleBD Fashion',email:'style@bd.com',cat:'Fashion',date:'Jun 19'},
+            {name:'GreenGrocer',email:'green@grocer.com',cat:'Food',date:'Jun 18'},
+          ].map(v=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-light)">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--primary-alpha);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:var(--primary);flex-shrink:0">${v.name.charAt(0)}</div>
+            <div class="flex-grow-1">
+              <div style="font-size:.88rem;font-weight:700">${v.name}</div>
+              <div style="font-size:.72rem;color:var(--text-muted)">${v.email} · ${v.cat} · Applied ${v.date}</div>
+            </div>
+            <div class="d-flex gap-1">
+              <button class="btn-primary-ss" style="padding:5px 12px;font-size:.75rem" onclick="approveVendor('${v.name}')"><i class="bi bi-check"></i> Approve</button>
+              <button class="btn-ghost-ss" style="padding:5px 10px;font-size:.75rem;color:var(--cta)" onclick="rejectVendor('${v.name}')"><i class="bi bi-x"></i></button>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="chart-card">
+          <div class="chart-card-header"><h6 class="chart-title">Top Revenue Vendors</h6></div>
+          <div class="table-responsive">
+            <table class="ss-table">
+              <thead><tr><th>#</th><th>Vendor</th><th>Revenue</th><th>Rating</th></tr></thead>
+              <tbody>
+                ${[
+                  {rank:1,name:'TechZone BD',rev:'৳2,84,320',rating:'4.9★'},
+                  {rank:2,name:'GadgetWorld',rev:'৳1,92,840',rating:'4.8★'},
+                  {rank:3,name:'FashionHub',rev:'৳1,45,230',rating:'4.7★'},
+                  {rank:4,name:'HomeDecor+',rev:'৳98,450',rating:'4.6★'},
+                  {rank:5,name:'GlowBeauty',rev:'৳72,180',rating:'4.9★'},
+                ].map(v=>`<tr><td style="font-weight:800;color:var(--primary)">#${v.rank}</td><td style="font-size:.85rem;font-weight:600">${v.name}</td><td style="font-weight:700;color:var(--success)">${v.rev}</td><td style="color:var(--warning);font-weight:700">${v.rating}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sidebar-placeholder').outerHTML=buildSidebar('admin');
+  document.getElementById('topbar-placeholder').outerHTML=buildDashTopbar('Admin Dashboard','Nitto Ponno / Overview');
+  highlightNav();
+  document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  new Chart(document.getElementById('revenueChart'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Platform Revenue (৳)',data:[320000,520000,470000,710000,880000,1180000,1050000,1340000,1490000,1670000,2010000,4820000],backgroundColor:'rgba(108,60,225,.7)',borderRadius:6,hoverBackgroundColor:'#6C3CE1'},{label:'Orders',data:[1200,1680,1450,2100,2560,3400,3100,3980,4210,4870,5640,6780],type:'line',borderColor:'#00C9A7',backgroundColor:'rgba(0,201,167,.1)',tension:.4,yAxisID:'y1'}]},options:{responsive:true,plugins:{legend:{display:true,labels:{boxWidth:12}}},scales:{y:{beginAtZero:true,grid:{color:'rgba(128,128,128,.08)'}},y1:{type:'linear',position:'right',beginAtZero:true,grid:{display:false}}}}});
+
+  new Chart(document.getElementById('usersChart'),{type:'doughnut',data:{labels:['Customers','Vendors','Admins'],datasets:[{data:[82,15,3],backgroundColor:['#6C3CE1','#00C9A7','#FF6B6B'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,plugins:{legend:{display:false}},cutout:'72%'}});
+});
+function approveVendor(name){showToast(name+' approved as vendor! ✅','success');}
+function rejectVendor(name){showToast(name+' application rejected','warning');}
+</script>
+</body>
+</html>

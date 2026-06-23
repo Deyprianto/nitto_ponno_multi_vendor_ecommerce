@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us – Nitto Ponno</title>
+  <meta name="description" content="Get in touch with Nitto Ponno. Contact our support team via phone, email, or live chat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .contact-hero{background:linear-gradient(135deg,var(--primary),var(--accent));padding:70px 20px;text-align:center;color:#fff;position:relative;overflow:hidden}
+    .contact-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:rgba(255,255,255,.06);border-radius:50%}
+    .contact-hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:250px;height:250px;background:rgba(255,255,255,.04);border-radius:50%}
+    .contact-channel-card{background:var(--card);border:1px solid var(--border-light);border-radius:var(--radius-xl);padding:32px 24px;text-align:center;transition:all .3s;cursor:pointer;height:100%}
+    .contact-channel-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-6px);border-color:var(--primary)}
+    .contact-channel-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 16px}
+    .faq-item{background:var(--card);border:1px solid var(--border-light);border-radius:var(--radius-lg);margin-bottom:8px;overflow:hidden}
+    .faq-question{padding:16px 20px;font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .2s}
+    .faq-question:hover{background:var(--bg-secondary)}
+    .faq-answer{padding:0 20px;max-height:0;overflow:hidden;transition:all .35s ease;font-size:.88rem;color:var(--text-secondary);line-height:1.7}
+    .faq-item.open .faq-answer{max-height:200px;padding:0 20px 16px}
+    .faq-item.open .faq-arrow{transform:rotate(180deg)}
+    .faq-arrow{transition:transform .3s;color:var(--primary)}
+    .office-card{background:var(--card);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden}
+    .map-placeholder{background:linear-gradient(135deg,var(--bg-secondary),var(--surface));height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+
+<!-- Hero -->
+<div class="contact-hero">
+  <div style="position:relative;z-index:1">
+    <div style="font-size:.8rem;background:rgba(255,255,255,.15);border-radius:var(--radius-full);padding:5px 16px;display:inline-block;margin-bottom:14px;font-weight:700">📬 We're here to help</div>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:12px">Contact Us</h1>
+    <p style="color:rgba(255,255,255,.85);max-width:520px;margin:0 auto;font-size:.95rem">Have a question, issue or feedback? Our friendly support team is available 7 days a week to assist you.</p>
+  </div>
+</div>
+
+<main class="container py-5">
+
+  <!-- Contact Channels -->
+  <div class="row g-4 mb-5">
+    <div class="col-6 col-lg-3">
+      <div class="contact-channel-card" onclick="showToast('Opening live chat...','primary')">
+        <div class="contact-channel-icon" style="background:var(--primary-alpha)"><i class="bi bi-chat-dots-fill" style="color:var(--primary)"></i></div>
+        <h5 style="font-weight:800;margin-bottom:6px">Live Chat</h5>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px">Chat with our team in real-time</p>
+        <div style="font-size:.78rem;color:var(--success);font-weight:700">● Online Now</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="contact-channel-card" onclick="window.location.href='tel:+8801700000000'">
+        <div class="contact-channel-icon" style="background:rgba(0,201,167,.12)"><i class="bi bi-telephone-fill" style="color:var(--accent)"></i></div>
+        <h5 style="font-weight:800;margin-bottom:6px">Phone</h5>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px">Call us Mon–Sat, 9AM–6PM</p>
+        <div style="font-size:.78rem;color:var(--primary);font-weight:700">01643799230</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="contact-channel-card" onclick="window.location.href='mailto:supportnittoponno@gmail.com'">
+        <div class="contact-channel-icon" style="background:rgba(255,107,107,.1)"><i class="bi bi-envelope-fill" style="color:var(--cta)"></i></div>
+        <h5 style="font-weight:800;margin-bottom:6px">Email</h5>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px">Get a reply within 24 hours</p>
+        <div style="font-size:.78rem;color:var(--primary);font-weight:700">supportnittoponno@gmail.com</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="contact-channel-card" onclick="showToast('Opening WhatsApp...','success')">
+        <div class="contact-channel-icon" style="background:rgba(37,211,102,.12)"><i class="bi bi-whatsapp" style="color:#25D366"></i></div>
+        <h5 style="font-weight:800;margin-bottom:6px">WhatsApp</h5>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px">Message us any time</p>
+        <div style="font-size:.78rem;color:#25D366;font-weight:700">01643799230</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form + Info -->
+  <div class="row g-5 mb-5">
+    <!-- Form -->
+    <div class="col-lg-7">
+      <div class="ss-card p-4 p-md-5">
+        <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:6px">Send Us a Message</h2>
+        <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:28px">Fill out the form below and we'll get back to you as soon as possible.</p>
+        <form id="contactForm" onsubmit="submitContact(event)">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name *</label>
+              <div class="input-icon-wrap"><i class="bi bi-person input-icon"></i><input class="form-control-ss" type="text" placeholder="Your full name" required></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email Address *</label>
+              <div class="input-icon-wrap"><i class="bi bi-envelope input-icon"></i><input class="form-control-ss" type="email" placeholder="your@email.com" required></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone (Optional)</label>
+              <div class="input-icon-wrap"><i class="bi bi-telephone input-icon"></i><input class="form-control-ss" type="tel" placeholder="+880 1XXX-XXXXXX"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Topic *</label>
+              <select class="form-control-ss" required>
+                <option value="">Select a topic...</option>
+                <option>Order Issue</option>
+                <option>Payment Problem</option>
+                <option>Product Inquiry</option>
+                <option>Vendor Support</option>
+                <option>Account Help</option>
+                <option>Refund Request</option>
+                <option>General Feedback</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Order Number (if applicable)</label>
+              <div class="input-icon-wrap"><i class="bi bi-hash input-icon"></i><input class="form-control-ss" type="text" placeholder="e.g. SS-2026-48291"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message *</label>
+              <textarea class="form-control-ss" rows="5" placeholder="Please describe your issue or question in detail..." required id="msgArea" oninput="document.getElementById('msgCount').textContent=this.value.length+'/1000'" maxlength="1000"></textarea>
+              <div style="font-size:.72rem;color:var(--text-muted);text-align:right;margin-top:4px" id="msgCount">0/1000</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Attach Screenshot (optional)</label>
+              <div style="border:2px dashed var(--border);border-radius:var(--radius-md);padding:20px;text-align:center;cursor:pointer;position:relative;transition:border-color .25s" onmouseenter="this.style.borderColor='var(--primary)'" onmouseleave="this.style.borderColor='var(--border)'">
+                <input type="file" accept="image/*,.pdf" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%">
+                <i class="bi bi-paperclip" style="font-size:1.3rem;color:var(--primary);display:block;margin-bottom:6px"></i>
+                <div style="font-size:.8rem;color:var(--text-muted)">Click to attach file (JPG, PNG, PDF · Max 5MB)</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-primary-ss w-100 justify-content-center"><i class="bi bi-send"></i> Send Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Info + Office -->
+    <div class="col-lg-5">
+      <!-- Response Time -->
+      <div class="ss-card p-4 mb-4">
+        <h5 style="font-weight:800;margin-bottom:16px">Response Times</h5>
+        ${[
+          {method:'Live Chat',time:'Under 2 minutes',icon:'bi-chat-dots-fill',color:'var(--primary)'},
+          {method:'WhatsApp',time:'Under 30 minutes',icon:'bi-whatsapp',color:'#25D366'},
+          {method:'Phone',time:'Immediate (9AM–6PM)',icon:'bi-telephone-fill',color:'var(--accent)'},
+          {method:'Email',time:'Within 24 hours',icon:'bi-envelope-fill',color:'var(--cta)'},
+        ].map(r=>`
+        <div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border-light)">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi ${r.icon}" style="color:${r.color}"></i></div>
+          <div style="flex:1"><div style="font-weight:700;font-size:.85rem">${r.method}</div><div style="font-size:.75rem;color:var(--text-muted)">${r.time}</div></div>
+        </div>`).join('')}
+      </div>
+
+      <!-- Office Address -->
+      <div class="office-card mb-4">
+        <div class="map-placeholder">🗺️</div>
+        <div class="p-4">
+          <h5 style="font-weight:800;margin-bottom:12px">Head Office</h5>
+          <div style="font-size:.85rem;color:var(--text-secondary);line-height:1.8">
+            <div><i class="bi bi-geo-alt me-2 text-primary"></i>House 45, Road 12, Dhanmondi<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dhaka – 1205, Bangladesh</div>
+            <div class="mt-2"><i class="bi bi-clock me-2 text-primary"></i>Mon–Sat: 9:00 AM – 6:00 PM</div>
+            <div class="mt-2"><i class="bi bi-envelope me-2 text-primary"></i>supportnittoponno@gmail.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="ss-card p-4">
+        <h6 style="font-weight:800;margin-bottom:14px">Follow Us</h6>
+        <div class="d-flex gap-3 flex-wrap">
+          ${[
+            {icon:'bi-facebook',color:'#1877F2',label:'Facebook'},
+            {icon:'bi-instagram',color:'#E1306C',label:'Instagram'},
+            {icon:'bi-twitter-x',color:'#000',label:'X (Twitter)'},
+            {icon:'bi-youtube',color:'#FF0000',label:'YouTube'},
+            {icon:'bi-tiktok',color:'#000',label:'TikTok'},
+          ].map(s=>`<a href="#" onclick="showToast('Opening ${s.label}...','primary');return false" style="width:44px;height:44px;border-radius:50%;background:var(--bg-secondary);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:${s.color};text-decoration:none;transition:all .25s" onmouseenter="this.style.background='${s.color}';this.style.color='#fff'" onmouseleave="this.style.background='var(--bg-secondary)';this.style.color='${s.color}'"><i class="bi ${s.icon}"></i></a>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <div class="mb-5">
+    <h2 style="font-size:1.5rem;font-weight:800;text-align:center;margin-bottom:8px">Frequently Asked Questions</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:32px;font-size:.9rem">Quick answers to common questions</p>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        ${[
+          {q:'How do I track my order?',a:'Go to My Account → Orders and click "Track" next to your order. You can also enter your order number on the Track Order page for real-time updates.'},
+          {q:'What payment methods does Nitto Ponno accept?',a:'We accept bKash, Nagad, Credit/Debit Cards (Visa, Mastercard), and Cash on Delivery (COD) for eligible areas.'},
+          {q:'How do I return a product?',a:'You can initiate a return within 7 days of delivery. Go to Orders → View Details → Request Return. Our team will arrange a pickup within 2 business days.'},
+          {q:'How long does delivery take?',a:'Standard delivery takes 2–5 business days within Dhaka and 3–7 business days for other divisions. Express delivery is available for select areas.'},
+          {q:'How do I become a vendor on Nitto Ponno?',a:'Click "Sell on Nitto Ponno" and complete the 4-step vendor registration. After document verification (24 hrs), your account will be activated.'},
+          {q:'Is my payment information secure?',a:'Yes. All transactions are encrypted using industry-standard SSL/TLS. We never store your card details on our servers.'},
+        ].map((f,i)=>`
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question"><span>${f.q}</span><i class="bi bi-chevron-down faq-arrow"></i></div>
+          <div class="faq-answer">${f.a}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{injectNavbar(1);injectFooter(1);});
+function toggleFaq(el){const wasOpen=el.classList.contains('open');document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));if(!wasOpen)el.classList.add('open');}
+function submitContact(e){e.preventDefault();showToast('Message sent! We\'ll reply within 24 hours. 📩','success');e.target.reset();document.getElementById('msgCount').textContent='0/1000';}
+</script>
+</body>
+</html>

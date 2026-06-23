@@ -1,0 +1,1594 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nitto Ponno – Multi-Vendor E-Commerce Marketplace | Bangladesh</title>
+  <meta name="description" content="Shop from Nitto Ponno, Bangladesh's premier multi-vendor marketplace. Find electronics, fashion, home goods and more with amazing deals, fast delivery and secure payments.">
+  <meta name="keywords" content="online shopping bangladesh, multi vendor marketplace, ecommerce bangladesh, buy online bd, Nitto Ponno">
+  <meta property="og:title" content="Nitto Ponno – Multi-Vendor E-Commerce Marketplace">
+  <meta property="og:description" content="Bangladesh's premier multi-vendor marketplace with thousands of products from verified vendors.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://nittoponnoshop.com">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap">
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <style>
+    /* Home page specific styles */
+    .hero-section { padding: 20px 0 30px; }
+
+    /* Side mini banners */
+    .mini-banner {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: all var(--transition);
+      height: calc(50% - 8px);
+    }
+    .mini-banner:hover { transform: scale(1.02); }
+    .mini-banner img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #fff;
+    }
+    .mini-banner-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .mini-banner-sub { font-size: 0.72rem; opacity: 0.85; }
+
+    /* Promo strips */
+    .promo-strip {
+      background: linear-gradient(135deg, var(--primary-alpha), transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .promo-strip:hover { box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .promo-strip-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Ticker / Marquee */
+    .ticker-wrap {
+      background: var(--primary);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-content {
+      display: inline-block;
+      animation: tickerMove 30s linear infinite;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .ticker-content span { margin: 0 30px; }
+    .ticker-dot { color: var(--accent); margin: 0 8px; }
+    @keyframes tickerMove {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* Category icons grid */
+    .categories-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    @media (max-width: 991px) { .categories-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 575px) { .categories-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Products grid */
+    .products-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    @media (max-width: 1199px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 767px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 479px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
+    /* Vendors grid */
+    .vendors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 767px) { .vendors-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Deal Section */
+    .deal-section {
+      background: linear-gradient(135deg, #0D0B1A 0%, #1a0040 50%, #0D0B1A 100%);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .deal-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(108,60,225,0.3), transparent);
+      border-radius: 50%;
+    }
+    .deal-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(0,201,167,0.2), transparent);
+      border-radius: 50%;
+    }
+
+    /* Shimmer loading skeleton */
+    .skeleton-card { background: var(--bg-secondary); border-radius: var(--radius-lg); height: 300px; }
+
+    /* Feature strips */
+    .feature-bar {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      transition: all var(--transition);
+    }
+    .feature-item:hover { background: var(--primary-alpha); }
+    .feature-icon { font-size: 1.8rem; }
+    .feature-title { font-size: 0.9rem; font-weight: 700; }
+    .feature-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Category pill nav */
+    .product-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .product-tab-btn {
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .product-tab-btn:hover, .product-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Brand logos */
+    .brand-scroll {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 8px 0;
+      scrollbar-width: none;
+    }
+    .brand-scroll::-webkit-scrollbar { display: none; }
+    .brand-logo {
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      height: 60px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .brand-logo:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+    .brand-logo-text { font-size: 0.85rem; font-weight: 800; color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+
+<!-- ╔══ TOPBAR ══╗ -->
+<div class="topbar d-none d-lg-block">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-telephone-fill me-1"></i> 01643799230</span>
+        <span><i class="bi bi-envelope-fill me-1"></i> supportnittoponno@gmail.com</span>
+      </div>
+      <div class="topbar-right">
+        <span data-i18n="topbar.save_app">Save More on App</span>
+        <a href="./vendor/register.html" data-i18n="nav.sell">Sell on Nitto Ponno</a>
+        <a href="#" data-i18n="topbar.help">Help &amp; Support</a>
+        <a href="./auth/login.html" data-i18n="nav.login">Login</a>
+        <a href="./auth/register.html" data-i18n="nav.register">Register</a>
+        <button class="topbar-lang-btn" data-lang-toggle>
+          <span data-lang-label>বাংলা</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══ NAVBAR ══╗ -->
+<nav class="ss-navbar">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3 py-2">
+      <!-- Logo -->
+      <a href="./index.html" class="navbar-brand-logo me-2">Nitto<span>Ponno</span></a>
+
+      <!-- Categories btn -->
+      <div class="d-none d-lg-block">
+        <div class="dropdown">
+          <button class="category-mega-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+            <span data-i18n="nav.categories">Categories</span>
+            <i class="bi bi-chevron-down" style="font-size:0.75rem"></i>
+          </button>
+          <ul class="dropdown-menu shadow-lg border-0" style="min-width:280px;border-radius:var(--radius-lg);background:var(--card);padding:10px;">
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">📱</span> <span data-i18n="cat.electronics">Electronics</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">👗</span> <span data-i18n="cat.fashion">Fashion</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">🏠</span> <span data-i18n="cat.home_living">Home &amp; Living</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">💄</span> <span data-i18n="cat.beauty">Beauty</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">⚽</span> <span data-i18n="cat.sports">Sports</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">📚</span> <span data-i18n="cat.books">Books</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">🧸</span> <span data-i18n="cat.toys">Toys &amp; Kids</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">🍎</span> <span data-i18n="cat.food">Food &amp; Grocery</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">🚗</span> <span data-i18n="cat.automotive">Automotive</span></a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="./products/index.html" style="border-radius:var(--radius-md);color:var(--text)"><span style="font-size:1.2rem">💊</span> <span data-i18n="cat.health">Health</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-box flex-grow-1">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" id="mainSearch" data-i18n-placeholder="nav.search_placeholder" placeholder="Search products, brands, vendors...">
+        <button class="img-search-btn" title="Search by image" onclick="window.location.href='./search/image-search.html'">
+          <i class="bi bi-camera"></i>
+        </button>
+        <button class="search-btn" data-i18n="general.search">Search</button>
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Dark Toggle -->
+        <button class="dark-toggle" data-dark-toggle data-theme-tooltip title="Dark Mode">
+          <i class="bi bi-moon" data-theme-icon></i>
+        </button>
+
+        <!-- Lang Toggle Mobile -->
+        <button class="d-lg-none topbar-lang-btn" data-lang-toggle style="background:var(--primary-alpha);border-color:var(--border);color:var(--primary)">
+          <span data-lang-label>বাংলা</span>
+        </button>
+
+        <!-- Wishlist -->
+        <a href="./wishlist/index.html" class="nav-icon-btn" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge" data-wishlist-count style="display:none">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="./cart/index.html" class="nav-icon-btn" title="Cart">
+          <i class="bi bi-bag"></i>
+          <span class="badge" data-cart-count style="display:none">0</span>
+        </a>
+
+        <!-- User -->
+        <div class="dropdown">
+          <button class="nav-user-btn" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle"></i>
+            <span class="d-none d-md-inline" data-i18n="nav.login">Login</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius:var(--radius-lg);background:var(--card);padding:10px;min-width:200px">
+            <li><a class="dropdown-item py-2" href="./auth/login.html" style="border-radius:var(--radius-md);color:var(--text)"><i class="bi bi-box-arrow-in-right me-2 text-primary"></i> <span data-i18n="auth.login">Login</span></a></li>
+            <li><a class="dropdown-item py-2" href="./auth/register.html" style="border-radius:var(--radius-md);color:var(--text)"><i class="bi bi-person-plus me-2 text-primary"></i> <span data-i18n="auth.register">Register</span></a></li>
+            <li><hr class="dropdown-divider" style="border-color:var(--border-light)"></li>
+            <li><a class="dropdown-item py-2" href="./customer/profile.html" style="border-radius:var(--radius-md);color:var(--text)"><i class="bi bi-person me-2"></i> <span data-i18n="nav.profile">My Profile</span></a></li>
+            <li><a class="dropdown-item py-2" href="./customer/orders.html" style="border-radius:var(--radius-md);color:var(--text)"><i class="bi bi-bag-check me-2"></i> <span data-i18n="nav.orders">My Orders</span></a></li>
+            <li><a class="dropdown-item py-2" href="./vendor/dashboard.html" style="border-radius:var(--radius-md);color:var(--text)"><i class="bi bi-shop me-2"></i> Vendor Dashboard</a></li>
+            <li><a class="dropdown-item py-2" href="./admin/dashboard.html" style="border-radius:var(--radius-md);color:var(--text)"><i class="bi bi-shield-check me-2"></i> Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Category Nav Row -->
+<div class="category-nav d-none d-lg-block">
+  <div class="container">
+    <ul>
+      <li><a href="./products/index.html" class="active" data-i18n="general.all">All</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.electronics">Electronics</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.fashion">Fashion</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.home_living">Home &amp; Living</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.beauty">Beauty</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.sports">Sports</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.books">Books</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.toys">Toys &amp; Kids</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.food">Food &amp; Grocery</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.health">Health</a></li>
+      <li><a href="./products/index.html" data-i18n="cat.jewelry">Jewelry</a></li>
+      <li><a href="./search/image-search.html"><i class="bi bi-camera me-1"></i> <span data-i18n="nav.image_search">Image Search</span></a></li>
+      <li><a href="./vendor/register.html" style="color:var(--accent);font-weight:700"><i class="bi bi-shop me-1"></i> <span data-i18n="nav.sell">Sell on Nitto Ponno</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ╔══ TICKER ══╗ -->
+<div class="ticker-wrap">
+  <div class="ticker-content">
+    <span>🔥 Flash Sale Live Now! Up to 70% off on Electronics</span>
+    <span class="ticker-dot">●</span>
+    <span>📦 Free Shipping on orders above ৳999</span>
+    <span class="ticker-dot">●</span>
+    <span>💳 Extra 10% off with bKash & Nagad payments</span>
+    <span class="ticker-dot">●</span>
+    <span>🏆 50,000+ Products from 500+ Verified Vendors</span>
+    <span class="ticker-dot">●</span>
+    <span>🚀 Same Day Delivery available in Dhaka</span>
+    <span class="ticker-dot">●</span>
+    <span>📸 NEW: Search by Image – Find products instantly!</span>
+    <span class="ticker-dot">●</span>
+    <span>🔥 Flash Sale Live Now! Up to 70% off on Electronics</span>
+    <span class="ticker-dot">●</span>
+    <span>📦 Free Shipping on orders above ৳999</span>
+  </div>
+</div>
+
+<!-- ╔══ MAIN CONTENT ══╗ -->
+<main>
+
+<!-- ─── HERO SECTION ─── -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row g-3">
+      <!-- Main Slider -->
+      <div class="col-lg-8">
+        <div class="swiper hero-swiper" id="heroSwiper">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide">
+              <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&q=80" alt="Electronics Sale">
+                <div class="hero-slide-overlay">
+                  <div class="hero-slide-content">
+                    <div class="hero-badge" data-i18n="home.hero_badge">NEW ARRIVALS</div>
+                    <h1 class="hero-title">Mega Electronics<br><span style="color:var(--accent)">Sale Up to 70%</span></h1>
+                    <p class="hero-subtitle">Explore the latest gadgets from top brands at unbeatable prices.</p>
+                    <div class="hero-cta-row">
+                      <a href="./products/index.html" class="btn-primary-ss" data-i18n="home.shop_now">Shop Now</a>
+                      <a href="./products/index.html" class="btn-ghost-ss" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#fff" data-i18n="home.explore_deals">Explore Deals</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="swiper-slide">
+              <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80" alt="Fashion Sale">
+                <div class="hero-slide-overlay" style="background:linear-gradient(90deg,rgba(255,107,107,0.85) 0%,rgba(255,107,107,0.4) 60%,transparent 100%)">
+                  <div class="hero-slide-content">
+                    <div class="hero-badge">TRENDING NOW</div>
+                    <h1 class="hero-title">Summer Fashion<br><span style="color:#FFE066">Collection 2026</span></h1>
+                    <p class="hero-subtitle">Discover the latest fashion trends from verified vendors across Bangladesh.</p>
+                    <div class="hero-cta-row">
+                      <a href="./products/index.html" class="btn-cta-ss">Shop Fashion</a>
+                      <a href="./store/index.html" class="btn-ghost-ss" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#fff">Visit Stores</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="swiper-slide">
+              <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80" alt="Home Decor">
+                <div class="hero-slide-overlay" style="background:linear-gradient(90deg,rgba(0,168,139,0.85) 0%,rgba(0,168,139,0.4) 60%,transparent 100%)">
+                  <div class="hero-slide-content">
+                    <div class="hero-badge">HOME COLLECTION</div>
+                    <h1 class="hero-title">Transform Your<br><span style="color:#FFE066">Living Space</span></h1>
+                    <p class="hero-subtitle">Beautiful furniture and home décor at amazing prices with fast delivery.</p>
+                    <div class="hero-cta-row">
+                      <a href="./products/index.html" class="btn-accent-ss">Explore Home</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="swiper-slide">
+              <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1200&q=80" alt="Tech Deals">
+                <div class="hero-slide-overlay">
+                  <div class="hero-slide-content">
+                    <div class="hero-badge" style="background:rgba(255,182,39,0.3)">🔥 FLASH SALE</div>
+                    <h1 class="hero-title">Laptops &amp;<br><span style="color:var(--warning)">Smartphones</span></h1>
+                    <p class="hero-subtitle">Top brands. Best prices. Same-day delivery in Dhaka.</p>
+                    <div class="hero-cta-row">
+                      <a href="./products/index.html" class="btn-primary-ss">View Deals</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+
+      <!-- Mini Banners -->
+      <div class="col-lg-4 d-none d-lg-flex flex-column gap-3">
+        <div class="mini-banner flex-grow-1">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="Beauty Sale" style="height:200px">
+          <div class="mini-banner-overlay">
+            <span class="mini-banner-title">Beauty &amp; Skincare</span>
+            <span class="mini-banner-sub">Up to 50% off top brands</span>
+          </div>
+        </div>
+        <div class="mini-banner flex-grow-1">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Sports Sale" style="height:200px">
+          <div class="mini-banner-overlay">
+            <span class="mini-banner-title">Sports &amp; Fitness</span>
+            <span class="mini-banner-sub">New arrivals every week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES BAR ─── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="feature-bar">
+      <div class="row g-0">
+        <div class="col-6 col-md-3">
+          <div class="feature-item">
+            <span class="feature-icon">🚚</span>
+            <div>
+              <div class="feature-title">Free Shipping</div>
+              <div class="feature-sub">On orders above ৳999</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="feature-item">
+            <span class="feature-icon">🔄</span>
+            <div>
+              <div class="feature-title">Easy Returns</div>
+              <div class="feature-sub">7-day return policy</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="feature-item">
+            <span class="feature-icon">🔒</span>
+            <div>
+              <div class="feature-title">Secure Payment</div>
+              <div class="feature-sub">100% secure transactions</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="feature-item">
+            <span class="feature-icon">🎧</span>
+            <div>
+              <div class="feature-title">24/7 Support</div>
+              <div class="feature-sub">Dedicated customer help</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FLASH SALE ─── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="flash-banner mb-4">
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <span class="flash-icon">⚡</span>
+        <div>
+          <div class="flash-title" data-i18n="home.flash_sale">Flash Sale</div>
+          <div class="flash-subtitle" data-i18n="home.ends_in">Ends in:</div>
+        </div>
+      </div>
+      <div class="countdown-boxes" data-countdown="2026-06-21T23:59:59">
+        <div class="countdown-box">
+          <div class="countdown-num" data-hours>08</div>
+          <div class="countdown-label">HRS</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" data-minutes>34</div>
+          <div class="countdown-label">MIN</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" data-seconds>12</div>
+          <div class="countdown-label">SEC</div>
+        </div>
+      </div>
+      <a href="./products/index.html" class="btn-cta-ss ms-auto" data-i18n="home.view_all">View All</a>
+    </div>
+
+    <!-- Flash Sale Products Swiper -->
+    <div class="swiper" id="flashSaleSwiper">
+      <div class="swiper-wrapper pb-2">
+        <!-- Flash sale cards -->
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Sony Headphones">
+              <div class="product-card-badges"><span class="badge-discount">-45%</span><span class="badge-hot">HOT</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="p1" data-product-name="Sony WH-1000XM5" data-product-price="8999"><i class="bi bi-heart"></i></button>
+                <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> TechZone BD</div>
+              <div class="product-card-title">Sony WH-1000XM5 Wireless Noise-Canceling Headphones</div>
+              <div class="product-card-stars">
+                <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i>
+                <span class="star-count">(2,341)</span>
+              </div>
+              <div class="product-card-price">
+                <span class="price-current">৳8,999</span>
+                <span class="price-original">৳16,500</span>
+                <span class="price-badge">-45%</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="p1" data-product-name="Sony WH-1000XM5" data-product-price="8999" data-product-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" data-product-vendor="TechZone BD">
+                <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80" alt="Samsung Phone">
+              <div class="product-card-badges"><span class="badge-discount">-30%</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="p2" data-product-name="Samsung Galaxy A55" data-product-price="34999"><i class="bi bi-heart"></i></button>
+                <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> GadgetWorld</div>
+              <div class="product-card-title">Samsung Galaxy A55 5G 256GB RAM 8GB</div>
+              <div class="product-card-stars">
+                <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i>
+                <span class="star-count">(1,872)</span>
+              </div>
+              <div class="product-card-price">
+                <span class="price-current">৳34,999</span>
+                <span class="price-original">৳49,999</span>
+                <span class="price-badge">-30%</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="p2" data-product-name="Samsung Galaxy A55" data-product-price="34999" data-product-image="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80" data-product-vendor="GadgetWorld">
+                <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Nike Shoes">
+              <div class="product-card-badges"><span class="badge-discount">-35%</span><span class="badge-new">NEW</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="p3" data-product-name="Nike Air Max 270" data-product-price="7499"><i class="bi bi-heart"></i></button>
+                <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> FashionHub</div>
+              <div class="product-card-title">Nike Air Max 270 Running Shoes - Men's</div>
+              <div class="product-card-stars">
+                <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star star" style="color:var(--text-light)"></i>
+                <span class="star-count">(956)</span>
+              </div>
+              <div class="product-card-price">
+                <span class="price-current">৳7,499</span>
+                <span class="price-original">৳11,500</span>
+                <span class="price-badge">-35%</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="p3" data-product-name="Nike Air Max 270" data-product-price="7499" data-product-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" data-product-vendor="FashionHub">
+                <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80" alt="Laptop">
+              <div class="product-card-badges"><span class="badge-discount">-25%</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="p4" data-product-name="HP Pavilion 15 Laptop" data-product-price="62999"><i class="bi bi-heart"></i></button>
+                <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> TechZone BD</div>
+              <div class="product-card-title">HP Pavilion 15 Core i5 12th Gen 16GB RAM 512GB SSD</div>
+              <div class="product-card-stars">
+                <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i>
+                <span class="star-count">(432)</span>
+              </div>
+              <div class="product-card-price">
+                <span class="price-current">৳62,999</span>
+                <span class="price-original">৳84,999</span>
+                <span class="price-badge">-25%</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="p4" data-product-name="HP Pavilion 15 Laptop" data-product-price="62999" data-product-image="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80" data-product-vendor="TechZone BD">
+                <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Smart Watch">
+              <div class="product-card-badges"><span class="badge-discount">-40%</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="p5" data-product-name="Apple Watch Series 9" data-product-price="42000"><i class="bi bi-heart"></i></button>
+                <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> GadgetWorld</div>
+              <div class="product-card-title">Apple Watch Series 9 GPS 45mm Midnight Aluminum</div>
+              <div class="product-card-stars">
+                <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i>
+                <span class="star-count">(3,211)</span>
+              </div>
+              <div class="product-card-price">
+                <span class="price-current">৳42,000</span>
+                <span class="price-original">৳70,000</span>
+                <span class="price-badge">-40%</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="p5" data-product-name="Apple Watch Series 9" data-product-price="42000" data-product-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" data-product-vendor="GadgetWorld">
+                <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination mt-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CATEGORIES ─── -->
+<section class="section bg-surface" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <h2 class="section-title" data-i18n="home.categories">Browse Categories</h2>
+        <p class="section-subtitle">Find exactly what you're looking for</p>
+      </div>
+      <a href="./products/index.html" class="view-all-link" data-i18n="home.view_all">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="categories-grid">
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">📱</div>
+          <div class="cat-name" data-i18n="cat.electronics">Electronics</div>
+          <div class="cat-count">4,521 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">👗</div>
+          <div class="cat-name" data-i18n="cat.fashion">Fashion</div>
+          <div class="cat-count">8,234 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">🏠</div>
+          <div class="cat-name" data-i18n="cat.home_living">Home &amp; Living</div>
+          <div class="cat-count">3,109 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">💄</div>
+          <div class="cat-name" data-i18n="cat.beauty">Beauty</div>
+          <div class="cat-count">2,876 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">⚽</div>
+          <div class="cat-name" data-i18n="cat.sports">Sports</div>
+          <div class="cat-count">1,654 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">📚</div>
+          <div class="cat-name" data-i18n="cat.books">Books</div>
+          <div class="cat-count">5,432 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">🧸</div>
+          <div class="cat-name" data-i18n="cat.toys">Toys &amp; Kids</div>
+          <div class="cat-count">987 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">🍎</div>
+          <div class="cat-name" data-i18n="cat.food">Food &amp; Grocery</div>
+          <div class="cat-count">2,341 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">💊</div>
+          <div class="cat-name" data-i18n="cat.health">Health</div>
+          <div class="cat-count">1,123 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">💍</div>
+          <div class="cat-name" data-i18n="cat.jewelry">Jewelry</div>
+          <div class="cat-count">743 items</div>
+        </div>
+      </a>
+      <a href="./products/index.html" class="text-decoration-none">
+        <div class="category-card">
+          <div class="cat-icon">🚗</div>
+          <div class="cat-name" data-i18n="cat.automotive">Automotive</div>
+          <div class="cat-count">892 items</div>
+        </div>
+      </a>
+      <a href="./search/image-search.html" class="text-decoration-none">
+        <div class="category-card" style="border-color:var(--primary);background:var(--primary-alpha)">
+          <div class="cat-icon" style="background:var(--primary);color:#fff">📸</div>
+          <div class="cat-name" style="color:var(--primary)" data-i18n="nav.image_search">Image Search</div>
+          <div class="cat-count" style="color:var(--primary);font-weight:600">AI Powered ✨</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURED PRODUCTS ─── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <h2 class="section-title" data-i18n="home.featured">Featured Products</h2>
+        <p class="section-subtitle">Handpicked by our team for you</p>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <div class="product-tabs">
+          <button class="product-tab-btn active" data-tab="all">All</button>
+          <button class="product-tab-btn" data-tab="electronics">Electronics</button>
+          <button class="product-tab-btn" data-tab="fashion">Fashion</button>
+          <button class="product-tab-btn" data-tab="home">Home</button>
+        </div>
+        <a href="./products/index.html" class="view-all-link d-none d-md-flex" data-i18n="home.view_all">View All <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="products-grid" id="featuredGrid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80" alt="Canon Camera">
+          <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f1" data-product-name="Canon EOS M50 Mark II" data-product-price="74999"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> TechZone BD</div>
+          <div class="product-card-title">Canon EOS M50 Mark II Mirrorless Camera Kit</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i>
+            <span class="star-count">(234)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳74,999</span><span class="price-original">৳89,999</span><span class="price-badge">-17%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f1" data-product-name="Canon EOS M50 Mark II" data-product-price="74999" data-product-image="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80" data-product-vendor="TechZone BD">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Dress">
+          <div class="product-card-badges"><span class="badge-discount">-20%</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f2" data-product-name="Summer Floral Maxi Dress" data-product-price="1999"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> FashionHub</div>
+          <div class="product-card-title">Summer Floral Maxi Dress Women's Collection</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star star" style="color:var(--text-light)"></i>
+            <span class="star-count">(891)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳1,999</span><span class="price-original">৳2,499</span><span class="price-badge">-20%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f2" data-product-name="Summer Floral Maxi Dress" data-product-price="1999" data-product-image="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" data-product-vendor="FashionHub">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt="Sofa">
+          <div class="product-card-badges"><span class="badge-hot">HOT</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f3" data-product-name="Modern L-Shape Sofa" data-product-price="45000"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> HomeDecor+</div>
+          <div class="product-card-title">Modern L-Shape Sofa Premium Velvet 6-Seater</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i>
+            <span class="star-count">(127)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳45,000</span><span class="price-original">৳65,000</span><span class="price-badge">-31%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f3" data-product-name="Modern L-Shape Sofa" data-product-price="45000" data-product-image="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" data-product-vendor="HomeDecor+">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80" alt="Skincare">
+          <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f4" data-product-name="Vitamin C Serum Set" data-product-price="2499"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> GlowBeauty</div>
+          <div class="product-card-title">Vitamin C Brightening Serum Set 3-in-1 Skincare</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i>
+            <span class="star-count">(1,567)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳2,499</span><span class="price-original">৳3,500</span><span class="price-badge">-29%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f4" data-product-name="Vitamin C Serum Set" data-product-price="2499" data-product-image="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80" data-product-vendor="GlowBeauty">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Leather Bag">
+          <div class="product-card-badges"><span class="badge-discount">-15%</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f5" data-product-name="Premium Leather Backpack" data-product-price="5999"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> LeatherCraft</div>
+          <div class="product-card-title">Premium Genuine Leather Backpack Business 15.6"</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i>
+            <span class="star-count">(334)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳5,999</span><span class="price-original">৳7,099</span><span class="price-badge">-15%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f5" data-product-name="Premium Leather Backpack" data-product-price="5999" data-product-image="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" data-product-vendor="LeatherCraft">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80" alt="Exercise Equipment">
+          <div class="product-card-badges"><span class="badge-hot">HOT</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f6" data-product-name="Adjustable Dumbbell Set" data-product-price="8500"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> SportZone</div>
+          <div class="product-card-title">Adjustable Dumbbell Set 5-50kg Pair Home Gym</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star star" style="color:var(--text-light)"></i>
+            <span class="star-count">(489)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳8,500</span><span class="price-original">৳12,000</span><span class="price-badge">-29%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f6" data-product-name="Adjustable Dumbbell Set" data-product-price="8500" data-product-image="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80" data-product-vendor="SportZone">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" alt="Books">
+          <div class="product-card-badges"><span class="badge-discount">-50%</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f7" data-product-name="Programming Books Bundle" data-product-price="1800"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> BookMart</div>
+          <div class="product-card-title">Ultimate Programming Books Bundle - 5 Books Set</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i>
+            <span class="star-count">(2,103)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳1,800</span><span class="price-original">৳3,600</span><span class="price-badge">-50%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f7" data-product-name="Programming Books Bundle" data-product-price="1800" data-product-image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" data-product-vendor="BookMart">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Men Fashion">
+          <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f8" data-product-name="Men's Slim Fit Suit" data-product-price="12000"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> FashionHub</div>
+          <div class="product-card-title">Men's Premium Slim Fit 3-Piece Formal Suit</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star star" style="color:var(--text-light)"></i>
+            <span class="star-count">(567)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳12,000</span><span class="price-original">৳18,000</span><span class="price-badge">-33%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f8" data-product-name="Men's Slim Fit Suit" data-product-price="12000" data-product-image="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" data-product-vendor="FashionHub">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" alt="Kitchen">
+          <div class="product-card-badges"><span class="badge-discount">-22%</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f9" data-product-name="Air Fryer Pro" data-product-price="7999"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> HomeDecor+</div>
+          <div class="product-card-title">Digital Air Fryer Pro 5.5L with Recipe Book</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i>
+            <span class="star-count">(876)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳7,999</span><span class="price-original">&#10;৳10,299</span><span class="price-badge">-22%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f9" data-product-name="Air Fryer Pro" data-product-price="7999" data-product-image="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" data-product-vendor="HomeDecor+">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" alt="Android Phone">
+          <div class="product-card-badges"><span class="badge-discount">-28%</span><span class="badge-hot">HOT</span></div>
+          <div class="product-card-actions">
+            <button class="product-action-btn" data-toggle-wishlist data-product-id="f10" data-product-name="Xiaomi POCO X5 Pro" data-product-price="28999"><i class="bi bi-heart"></i></button>
+            <button class="product-action-btn" data-quick-view><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-vendor"><i class="bi bi-shop"></i> GadgetWorld</div>
+          <div class="product-card-title">Xiaomi POCO X5 Pro 5G 256GB Gaming Smartphone</div>
+          <div class="product-card-stars">
+            <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i>
+            <span class="star-count">(1,234)</span>
+          </div>
+          <div class="product-card-price"><span class="price-current">৳28,999</span><span class="price-original">৳39,999</span><span class="price-badge">-28%</span></div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-add-cart" data-add-cart data-product-id="f10" data-product-name="Xiaomi POCO X5 Pro" data-product-price="28999" data-product-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" data-product-vendor="GadgetWorld">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="./products/index.html" class="btn-outline-ss" data-i18n="home.view_all">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROMO BANNERS ─── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="promo-strip">
+          <div class="promo-strip-icon" style="background:rgba(108,60,225,0.12)">📸</div>
+          <div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px" data-i18n="img_search.title">Search by Image</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)" data-i18n="img_search.subtitle">Upload a photo to find similar products</div>
+            <a href="./search/image-search.html" style="font-size:0.78rem;color:var(--primary);font-weight:600;margin-top:6px;display:inline-block">Try Now →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="promo-strip">
+          <div class="promo-strip-icon" style="background:rgba(0,201,167,0.12)">🏪</div>
+          <div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px" data-i18n="vendor.register">Become a Vendor</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Join 500+ verified sellers and grow your business</div>
+            <a href="./vendor/register.html" style="font-size:0.78rem;color:var(--accent);font-weight:600;margin-top:6px;display:inline-block">Start Selling →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="promo-strip">
+          <div class="promo-strip-icon" style="background:rgba(255,107,107,0.12)">🎁</div>
+          <div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px">Exclusive Coupons</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Use code WELCOME20 for 20% off your first order</div>
+            <a href="./products/index.html" style="font-size:0.78rem;color:var(--cta);font-weight:600;margin-top:6px;display:inline-block">Shop Now →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BRANDS ─── -->
+<section class="section-sm" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-header-row mb-3">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Top Brands</h3>
+    </div>
+    <div class="brand-scroll">
+      <div class="brand-logo"><div class="brand-logo-text">Samsung</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Apple</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Nike</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Sony</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Adidas</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">HP</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Dell</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">L'Oréal</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Xiaomi</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Canon</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Lenovo</div></div>
+      <div class="brand-logo"><div class="brand-logo-text">Puma</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEAL OF THE DAY ─── -->
+<section class="section">
+  <div class="container">
+    <div class="deal-section">
+      <div class="row align-items-center position-relative" style="z-index:1">
+        <div class="col-lg-5 mb-4 mb-lg-0 text-white">
+          <div class="hero-badge mb-3">🔥 DEAL OF THE DAY</div>
+          <h2 style="font-size:clamp(1.5rem,3vw,2.5rem);font-weight:800;color:#fff;margin-bottom:12px">Sony PlayStation 5<br><span style="color:var(--accent)">Disc Edition</span></h2>
+          <p style="color:rgba(255,255,255,0.8);margin-bottom:20px">Limited time offer. Don't miss this incredible deal on the latest PlayStation 5 console!</p>
+          <div class="d-flex align-items-baseline gap-3 mb-24" style="margin-bottom:20px">
+            <span style="font-size:2.5rem;font-weight:800;color:var(--warning)">৳52,999</span>
+            <span style="font-size:1.2rem;color:rgba(255,255,255,0.5);text-decoration:line-through">৳79,999</span>
+            <span class="badge-discount">-34%</span>
+          </div>
+          <div class="countdown-boxes mb-4" data-countdown="2026-06-21T23:59:59" style="margin-bottom:24px">
+            <div class="countdown-box" style="background:rgba(255,255,255,0.15)">
+              <div class="countdown-num" data-hours>12</div><div class="countdown-label">HRS</div>
+            </div>
+            <div class="countdown-box" style="background:rgba(255,255,255,0.15)">
+              <div class="countdown-num" data-minutes>45</div><div class="countdown-label">MIN</div>
+            </div>
+            <div class="countdown-box" style="background:rgba(255,255,255,0.15)">
+              <div class="countdown-num" data-seconds>22</div><div class="countdown-label">SEC</div>
+            </div>
+          </div>
+          <a href="./products/detail.html" class="btn-accent-ss" data-add-cart data-product-id="deal1" data-product-name="Sony PlayStation 5" data-product-price="52999" data-product-image="https://images.unsplash.com/photo-1607853202273-232359ce5b63?w=400&q=80" data-product-vendor="GadgetWorld">
+            <i class="bi bi-bag-plus"></i> <span data-i18n="product.add_cart">Add to Cart</span>
+          </a>
+        </div>
+        <div class="col-lg-7 text-center">
+          <img src="https://images.unsplash.com/photo-1607853202273-232359ce5b63?w=600&q=80" alt="PlayStation 5" class="animate-float" style="max-height:340px;width:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.5))">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TOP VENDORS ─── -->
+<section class="section" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <h2 class="section-title" data-i18n="home.top_vendors">Top Vendors</h2>
+        <p class="section-subtitle">Shop from our most trusted sellers</p>
+      </div>
+      <a href="./store/index.html" class="view-all-link" data-i18n="home.view_all">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="vendors-grid">
+      <!-- Vendor 1 -->
+      <a href="./store/index.html" class="text-decoration-none">
+        <div class="vendor-card">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" alt="TechZone Banner" class="vendor-banner">
+          <div class="vendor-avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80" alt="TechZone" class="vendor-avatar">
+          </div>
+          <div class="vendor-info">
+            <div class="vendor-name">TechZone BD <i class="bi bi-patch-check-fill verified-badge"></i></div>
+            <div class="vendor-meta">Electronics &amp; Gadgets</div>
+            <div class="vendor-stats">
+              <div class="v-stat"><span>4.9★</span> Rating</div>
+              <div class="v-stat"><span>1,240</span> Products</div>
+              <div class="v-stat"><span>15K+</span> Sales</div>
+            </div>
+          </div>
+        </div>
+      </a>
+      <!-- Vendor 2 -->
+      <a href="./store/index.html" class="text-decoration-none">
+        <div class="vendor-card">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" alt="FashionHub Banner" class="vendor-banner">
+          <div class="vendor-avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="FashionHub" class="vendor-avatar">
+          </div>
+          <div class="vendor-info">
+            <div class="vendor-name">FashionHub <i class="bi bi-patch-check-fill verified-badge"></i></div>
+            <div class="vendor-meta">Fashion &amp; Clothing</div>
+            <div class="vendor-stats">
+              <div class="v-stat"><span>4.8★</span> Rating</div>
+              <div class="v-stat"><span>2,890</span> Products</div>
+              <div class="v-stat"><span>22K+</span> Sales</div>
+            </div>
+          </div>
+        </div>
+      </a>
+      <!-- Vendor 3 -->
+      <a href="./store/index.html" class="text-decoration-none">
+        <div class="vendor-card">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="HomeDecor+ Banner" class="vendor-banner">
+          <div class="vendor-avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&q=80" alt="HomeDecor+" class="vendor-avatar">
+          </div>
+          <div class="vendor-info">
+            <div class="vendor-name">HomeDecor+ <i class="bi bi-patch-check-fill verified-badge"></i></div>
+            <div class="vendor-meta">Home &amp; Furniture</div>
+            <div class="vendor-stats">
+              <div class="v-stat"><span>4.7★</span> Rating</div>
+              <div class="v-stat"><span>567</span> Products</div>
+              <div class="v-stat"><span>8K+</span> Sales</div>
+            </div>
+          </div>
+        </div>
+      </a>
+      <!-- Vendor 4 -->
+      <a href="./store/index.html" class="text-decoration-none">
+        <div class="vendor-card">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="GlowBeauty Banner" class="vendor-banner">
+          <div class="vendor-avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="GlowBeauty" class="vendor-avatar">
+          </div>
+          <div class="vendor-info">
+            <div class="vendor-name">GlowBeauty <i class="bi bi-patch-check-fill verified-badge"></i></div>
+            <div class="vendor-meta">Beauty &amp; Skincare</div>
+            <div class="vendor-stats">
+              <div class="v-stat"><span>4.9★</span> Rating</div>
+              <div class="v-stat"><span>432</span> Products</div>
+              <div class="v-stat"><span>12K+</span> Sales</div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEW ARRIVALS ─── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <h2 class="section-title" data-i18n="home.new_arrivals">New Arrivals</h2>
+        <p class="section-subtitle">Fresh products just added to our store</p>
+      </div>
+      <a href="./products/index.html" class="view-all-link" data-i18n="home.view_all">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="swiper" id="newArrivalsSwiper">
+      <div class="swiper-wrapper pb-2">
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" alt="Beauty">
+              <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="n1" data-product-name="Luxury Perfume Set" data-product-price="3499"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> GlowBeauty</div>
+              <div class="product-card-title">Luxury Perfume Gift Set - 4 Bottles Collection</div>
+              <div class="product-card-stars"><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><span class="star-count">(45)</span></div>
+              <div class="product-card-price"><span class="price-current">৳3,499</span></div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="n1" data-product-name="Luxury Perfume Set" data-product-price="3499" data-product-image="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" data-product-vendor="GlowBeauty">
+                <i class="bi bi-bag-plus"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Men Fashion">
+              <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="n2" data-product-name="Casual Denim Jacket" data-product-price="3200"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> FashionHub</div>
+              <div class="product-card-title">Premium Casual Denim Jacket Slim Fit Men</div>
+              <div class="product-card-stars"><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star star" style="color:var(--text-light)"></i><span class="star-count">(23)</span></div>
+              <div class="product-card-price"><span class="price-current">৳3,200</span></div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="n2" data-product-name="Casual Denim Jacket" data-product-price="3200" data-product-image="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" data-product-vendor="FashionHub">
+                <i class="bi bi-bag-plus"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" alt="Phone">
+              <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="n3" data-product-name="Realme 12 Pro+" data-product-price="39999"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> GadgetWorld</div>
+              <div class="product-card-title">Realme 12 Pro+ 5G 512GB Photography Smartphone</div>
+              <div class="product-card-stars"><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i><span class="star-count">(67)</span></div>
+              <div class="product-card-price"><span class="price-current">৳39,999</span></div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="n3" data-product-name="Realme 12 Pro+" data-product-price="39999" data-product-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" data-product-vendor="GadgetWorld">
+                <i class="bi bi-bag-plus"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80" alt="Sports">
+              <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="n4" data-product-name="Yoga Mat Premium" data-product-price="2200"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> SportZone</div>
+              <div class="product-card-title">Premium Yoga Mat 6mm Anti-Slip with Carry Bag</div>
+              <div class="product-card-stars"><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><span class="star-count">(89)</span></div>
+              <div class="product-card-price"><span class="price-current">৳2,200</span></div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="n4" data-product-name="Yoga Mat Premium" data-product-price="2200" data-product-image="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80" data-product-vendor="SportZone">
+                <i class="bi bi-bag-plus"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" alt="Books">
+              <div class="product-card-badges"><span class="badge-new">NEW</span></div>
+              <div class="product-card-actions">
+                <button class="product-action-btn" data-toggle-wishlist data-product-id="n5" data-product-name="Clean Code Book" data-product-price="650"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-vendor"><i class="bi bi-shop"></i> BookMart</div>
+              <div class="product-card-title">Clean Code by Robert Martin - Bangla Edition</div>
+              <div class="product-card-stars"><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i><span class="star-count">(312)</span></div>
+              <div class="product-card-price"><span class="price-current">৳650</span></div>
+            </div>
+            <div class="product-card-footer">
+              <button class="btn-add-cart" data-add-cart data-product-id="n5" data-product-name="Clean Code Book" data-product-price="650" data-product-image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" data-product-vendor="BookMart">
+                <i class="bi bi-bag-plus"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination mt-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ─── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="newsletter-section">
+      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#fff;margin-bottom:8px" data-i18n="home.newsletter_title">Get exclusive deals in your inbox</h2>
+      <p style="color:rgba(255,255,255,0.8);font-size:0.9rem" data-i18n="home.newsletter_sub">Subscribe and never miss a sale!</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();showToast('🎉 Successfully subscribed!','success')">
+        <input type="email" class="newsletter-input" data-i18n-placeholder="home.email_placeholder" placeholder="Enter your email address">
+        <button type="submit" class="btn-accent-ss" data-i18n="home.subscribe">Subscribe</button>
+      </form>
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:12px">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ╔══ FOOTER ══╗ -->
+<footer class="ss-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">Nitto Ponno</div>
+        <p class="footer-desc">Bangladesh's premier multi-vendor e-commerce marketplace. Connecting buyers and sellers across the country with trust, quality, and amazing deals.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="./products/index.html"><i class="bi bi-chevron-right"></i> All Products</a></li>
+          <li><a href="./products/index.html"><i class="bi bi-chevron-right"></i> Electronics</a></li>
+          <li><a href="./products/index.html"><i class="bi bi-chevron-right"></i> Fashion</a></li>
+          <li><a href="./products/index.html"><i class="bi bi-chevron-right"></i> Home &amp; Living</a></li>
+          <li><a href="./products/index.html"><i class="bi bi-chevron-right"></i> Beauty</a></li>
+          <li><a href="./search/image-search.html"><i class="bi bi-chevron-right"></i> Image Search</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Account</div>
+        <ul class="footer-links">
+          <li><a href="./auth/login.html"><i class="bi bi-chevron-right"></i> Login</a></li>
+          <li><a href="./auth/register.html"><i class="bi bi-chevron-right"></i> Register</a></li>
+          <li><a href="./customer/profile.html"><i class="bi bi-chevron-right"></i> My Profile</a></li>
+          <li><a href="./customer/orders.html"><i class="bi bi-chevron-right"></i> My Orders</a></li>
+          <li><a href="./wishlist/index.html"><i class="bi bi-chevron-right"></i> Wishlist</a></li>
+          <li><a href="./cart/index.html"><i class="bi bi-chevron-right"></i> Cart</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Vendor</div>
+        <ul class="footer-links">
+          <li><a href="./vendor/register.html"><i class="bi bi-chevron-right"></i> Become Vendor</a></li>
+          <li><a href="./vendor/dashboard.html"><i class="bi bi-chevron-right"></i> Vendor Dashboard</a></li>
+          <li><a href="./admin/dashboard.html"><i class="bi bi-chevron-right"></i> Admin Panel</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Vendor Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links">
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Help Center</a></li>
+          <li><a href="./customer/track-order.html"><i class="bi bi-chevron-right"></i> Track Order</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Returns</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+        <div style="margin-top:16px">
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px">📞 01643799230</div>
+          <div style="font-size:0.78rem;color:var(--text-muted)">✉️ supportnittoponno@gmail.com</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Nitto Ponno. All rights reserved. Made with ❤️ in Bangladesh.</div>
+      <div class="payment-icons">
+        <div class="payment-icon">bKash</div>
+        <div class="payment-icon">Nagad</div>
+        <div class="payment-icon">VISA</div>
+        <div class="payment-icon">MC</div>
+        <div class="payment-icon">COD</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" title="Back to Top"><i class="bi bi-chevron-up"></i></button>
+
+<!-- Quick View Modal -->
+<div class="ss-modal-overlay" id="quickViewModal">
+  <div class="ss-modal" style="max-width:700px">
+    <div class="ss-modal-header">
+      <h5>Quick View</h5>
+      <button class="ss-modal-close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-5">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Product" style="width:100%;border-radius:var(--radius-lg)">
+      </div>
+      <div class="col-md-7">
+        <div class="product-card-vendor"><i class="bi bi-shop"></i> TechZone BD</div>
+        <h4 style="margin:8px 0">Sony WH-1000XM5 Wireless Headphones</h4>
+        <div class="product-card-stars mb-2">
+          <i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-fill star"></i><i class="bi bi-star-half star"></i>
+          <span class="star-count">(2,341 reviews)</span>
+        </div>
+        <div class="product-card-price mb-3">
+          <span class="price-current" style="font-size:1.4rem">৳8,999</span>
+          <span class="price-original">৳16,500</span>
+          <span class="price-badge">-45%</span>
+        </div>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px">Industry-leading noise canceling with 30-hour battery life. Perfect for music lovers and remote workers.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <button class="btn-primary-ss" data-add-cart data-product-id="p1" data-product-name="Sony WH-1000XM5" data-product-price="8999" data-product-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" data-product-vendor="TechZone BD">
+            <i class="bi bi-bag-plus"></i> Add to Cart
+          </button>
+          <a href="./products/detail.html" class="btn-outline-ss">View Full Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="./assets/js/lang.js"></script>
+<script src="./assets/js/main.js"></script>
+<script>
+  // Initialize Swipers
+  document.addEventListener('DOMContentLoaded', () => {
+    // Hero Swiper
+    new Swiper('#heroSwiper', {
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      speed: 800
+    });
+
+    // Flash Sale Swiper
+    new Swiper('#flashSaleSwiper', {
+      slidesPerView: 2,
+      spaceBetween: 16,
+      loop: true,
+      autoplay: { delay: 3000, disableOnInteraction: false },
+      pagination: { el: '#flashSaleSwiper .swiper-pagination', clickable: true },
+      breakpoints: {
+        576: { slidesPerView: 2 },
+        768: { slidesPerView: 3 },
+        992: { slidesPerView: 4 },
+        1200: { slidesPerView: 5 }
+      }
+    });
+
+    // New Arrivals Swiper
+    new Swiper('#newArrivalsSwiper', {
+      slidesPerView: 2,
+      spaceBetween: 16,
+      loop: true,
+      autoplay: { delay: 3500 },
+      pagination: { el: '#newArrivalsSwiper .swiper-pagination', clickable: true },
+      breakpoints: {
+        576: { slidesPerView: 2 },
+        768: { slidesPerView: 3 },
+        992: { slidesPerView: 4 },
+        1200: { slidesPerView: 5 }
+      }
+    });
+
+    // Product tabs
+    document.querySelectorAll('.product-tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.product-tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Init wishlist states
+    initWishlistBtns();
+  });
+</script>
+</body>
+</html>
